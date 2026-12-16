@@ -1,65 +1,107 @@
-# Memoria de trabajo e interferencia verbal en una cafetería virtual
+# Interferencia verbal y memoria de trabajo en una cafetería virtual
 
-**Ana Mosquero · Máster en Neurociencia · Universidad Complutense de Madrid**  
-Práctica de Procedimientos Experimentales · Curso 2026–2027
+**Efecto de una llamada simulada sobre la precisión de un pedido actualizado según la modalidad de respuesta**
 
-¿Qué ocurre cuando alguien nos llama justo al ir a pedir y, además, tenemos que recordar un cambio de última hora? Este prototipo permite comparar el coste de la llamada al hacer el pedido en voz alta y al seleccionarlo en un quiosco.
+Ana Mosquero · Máster en Neurociencia · Universidad Complutense de Madrid  
+Procedimientos Experimentales · Curso 2026–2027
 
-**Alcance de la demostración.** Esta versión implementa cuatro categorías por pedido. La ampliación a seis categorías pertenece a la propuesta posterior. El repositorio contiene materiales y código de la tarea. No incluye resultados de participantes ni datos simulados.
+**Propuesta de investigación y prototipo experimental en fase de desarrollo.** El proyecto se encuentra en fase previa al pilotaje. No se presentan datos de participantes.
 
-## Cómo probar la tarea
+## Resumen
 
-1. Descarga el [ZIP del repositorio](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/archive/refs/heads/main.zip) y descomprímelo.
-2. Con Python 3 instalado, abre una terminal en la carpeta que contiene `index.html` y ejecuta `python3 -m http.server 8080 --bind 127.0.0.1`. En macOS también puedes ejecutar `bash abrir.command`.
-3. Abre [la cafetería en este equipo](http://127.0.0.1:8080/), usa auriculares y conserva el identificador aleatorio. Pulsa **Comenzar sesión** y después **Comenzar ensayo**.
-4. Escucha el pedido y su modificación. Espera la señal antes de responder. Para explorar la interfaz basta con realizar los dos ensayos de práctica.
-5. En el mostrador, confirma con la barra espaciadora y registra lo que has dicho. Durante la administración, esta anotación corresponde al experimentador. En el quiosco, selecciona las imágenes y confirma el pedido final.
+Mantener un pedido en memoria mientras se incorpora un cambio de última hora exige conservar la información que sigue siendo pertinente y sustituir o descartar parte de la instrucción inicial. Una demanda verbal concurrente durante la respuesta podría dificultar la ejecución de esta tarea. El objetivo del estudio es determinar si el coste de atender una llamada simulada varía según el pedido se comunique oralmente en un mostrador o se introduzca mediante imágenes en un quiosco virtual.
 
-La aplicación guarda las respuestas en el navegador cuando dispone de almacenamiento local. **Descargar CSV** exporta las filas guardadas. Utiliza códigos ficticios y evita introducir nombres. Para detener el servidor, pulsa Ctrl+C en la terminal.
+Se propone un diseño factorial intrasujeto 2 × 2 en población universitaria. La variable principal será el número de categorías del pedido final que difieran de la instrucción actualizada. La hipótesis principal predice que la llamada producirá un incremento mayor de los errores en el mostrador que en el quiosco. El tiempo de ejecución se analizará como medida secundaria.
 
-## Ejemplo de actualización
+## Fundamento teórico
 
-En el ensayo A1 se pide una hamburguesa vegetal, patatas fritas, agua y una manzana. Después se sustituye el agua por zumo de naranja. Si se mantienen los otros tres productos y se vuelve a pedir agua, el programa registra un error en bebida. La puntuación por sí sola no distingue perseveración, intrusión y omisión.
+El modelo multicomponente de memoria de trabajo distingue los procesos de mantenimiento temporal de información verbal y visoespacial de las funciones de control que coordinan la actividad concurrente (Baddeley y Hitch, 1974; Baddeley, 2012). En ambas modalidades, el participante escucha el pedido y su modificación. La diferencia experimental aparece al recuperar y comunicar el contenido actualizado.
 
-## Pregunta e hipótesis
+En el mostrador, el participante debe formular oralmente el pedido y coordinar su producción con los turnos de la llamada. En el quiosco, las imágenes proporcionan claves de reconocimiento, aunque la búsqueda visual y la selección manual también requieren atención. Esta comparación permite examinar en qué medida la modalidad de respuesta modifica la interferencia de una segunda tarea verbal.
 
-Desde el modelo de memoria de trabajo de Baddeley y Hitch (1974), formular una respuesta oral mientras se atiende a una conversación podría aumentar la competencia por recursos verbales. La hipótesis es que la llamada incremente más los errores en el mostrador que en el quiosco. Esta predicción se evalúa mediante la interacción entre modalidad de respuesta y llamada.
+La distinción entre escuchar y participar en una conversación es relevante. Salamé y Baddeley (1982) estudiaron la interferencia del habla desatendida sobre el recuerdo inmediato. Por su parte, Strayer y Johnston (2001) investigaron las demandas atencionales de conversar por teléfono durante la conducción simulada. Estos antecedentes justifican examinar tanto la competencia por recursos verbales como las exigencias de coordinación entre tareas. Su contribución relativa sigue siendo una pregunta abierta en este paradigma.
 
-El trabajo de Salamé y Baddeley (1982) estudió el efecto del habla irrelevante sobre el recuerdo inmediato. Aquí, participar en una conversación añade demandas de atención y producción verbal. La comparación entre interfaces también implica diferencias de reconocimiento visual y ejecución motora, lo que limita la atribución de los efectos exclusivamente al bucle fonológico.
+## Objetivos e hipótesis
 
-## Diseño implementado
+| Contraste | Predicción |
+| --- | --- |
+| Interacción entre modalidad y llamada, contraste principal | El incremento de errores asociado a la llamada será mayor en el mostrador que en el quiosco. |
+| Efecto medio de la llamada | Se espera un mayor número de errores con llamada en el conjunto de las dos modalidades. |
+| Tiempo de ejecución, contraste secundario | Se prevé una mayor duración de la respuesta con llamada. Se explorará si este incremento varía entre modalidades. |
 
-Diseño intrasujeto 2 × 2 con dos ensayos de práctica y dieciséis experimentales.
+## Método
+
+### Participantes y diseño
+
+Se prevé reclutar estudiantes universitarios. Antes de iniciar la recogida de datos se deberán especificar los criterios de selección, justificar el tamaño muestral para el contraste principal y concretar el procedimiento de consentimiento informado y protección de datos.
+
+Cada participante completará dos ensayos de práctica y dieciséis experimentales. Los dos factores intrasujeto son la modalidad de respuesta y la presencia de una llamada simulada durante la ejecución.
 
 | Modalidad de respuesta | Sin llamada | Con llamada |
 | --- | ---: | ---: |
-| Mostrador oral | 4 ensayos | 4 ensayos |
-| Quiosco con imágenes | 4 ensayos | 4 ensayos |
+| Mostrador · producción oral | 4 ensayos | 4 ensayos |
+| Quiosco · selección mediante imágenes | 4 ensayos | 4 ensayos |
 
-- **Materiales.** El catálogo contiene 8 comidas, 4 guarniciones, 6 bebidas y 6 postres. Cada pedido inicial incluye un producto por categoría y se actualiza mediante una sustitución o cancelación.
-- **Secuencia.** Tras el pedido hay una pausa de 700 ms y se presenta el cambio. Dos segundos después de finalizar el segundo audio, la señal inicia el cronómetro y, cuando corresponde, la llamada.
-- **Medidas.** Cada categoría aporta 0 o 1 error según coincida con el pedido actualizado. El total va de 0 a 4 por ensayo. El tiempo termina al confirmar, antes de la anotación del experimentador. La participación en la llamada se registra por separado.
-- **Orden.** Las cuatro secuencias distribuyen los bloques de pedidos A–D entre condiciones. El orden de las condiciones sigue fijo (mostrador sin y con llamada, seguido de quiosco sin y con llamada). Aunque la interfaz use la etiqueta «Williams», la práctica y la fatiga podrían confundirse con los efectos experimentales. Antes de recoger datos habría que contrabalancear también las condiciones.
-- **Voces.** La demostración utiliza audios sintéticos provisionales. La llamada puede reproducirse automáticamente o activarse por frases mediante las teclas 1–7.
+### Estímulos y procedimiento
 
-## Materiales y verificación
+El [catálogo de estímulos](estimulos.json) incluye 24 productos distribuidos en cuatro categorías del prototipo. Cada pedido inicial contiene una comida, una guarnición, una bebida y un postre. Una segunda instrucción introduce una sustitución o una cancelación. La ampliación a seis categorías corresponde a una versión del protocolo pendiente de implementación.
 
-| Recurso | Contenido |
+1. **Codificación.** El participante escucha el pedido inicial.
+2. **Actualización.** Tras una pausa de 700 ms, escucha la modificación y debe mantener el resto del pedido.
+3. **Ejecución.** Dos segundos después de finalizar la modificación, una señal marca el inicio del cronometraje y, en las condiciones correspondientes, de la llamada simulada. El participante comunica el pedido o selecciona los productos en el quiosco.
+4. **Confirmación.** El cronometraje finaliza al confirmar la respuesta. En el mostrador, el experimentador registra a continuación el pedido verbal. En el quiosco, el programa registra la selección.
+
+En el ensayo A1 se solicitan una hamburguesa vegetal, patatas fritas, agua y una manzana. La segunda instrucción sustituye el agua por zumo de naranja. Si el participante conserva los otros tres productos y pide agua, obtiene un error en la categoría de bebida. La respuesta es compatible con la persistencia del elemento inicial, aunque la puntuación agregada no identifica por sí sola el mecanismo del error.
+
+### Variables y registro
+
+| Medida | Definición operativa |
 | --- | --- |
-| [Estímulos](estimulos.json) y [guion](docs/GUION_VOCES.md) | Pedidos, cambios, imágenes y frases de la llamada |
-| [Diseño](js/design.js) y [motor](js/engine.js) | Asignación, fases del ensayo, puntuación y CSV |
-| [Escena](js/scene.js) e [interfaz](js/main.js) | Entorno de cafetería con A-Frame y controles |
-| [Pruebas](tests/design.test.mjs) | Comprobaciones automatizadas con `node --test tests/design.test.mjs` |
-| [Audios](grabaciones/VERIFICACION.md) | Duración y niveles de los archivos, verificables con `python3 scripts/verificar_audio.py` y FFmpeg |
+| Errores por ensayo, variable principal | Suma de categorías con discrepancia respecto al pedido actualizado, de 0 a 4. Tras una cancelación, dejar vacía la categoría correspondiente es correcto. |
+| Tiempo de ejecución | Intervalo entre la señal de respuesta y la confirmación, expresado en segundos. Incluye la producción oral o las acciones de selección, según la modalidad. |
+| Participación en la llamada | Registro de si el participante respondió, no respondió, careció de oportunidad o realizó un ensayo sin llamada. Permite valorar la exposición efectiva a la tarea secundaria. |
 
-Las pruebas de software no establecen la validez de la tarea como instrumento neuropsicológico. Queda pendiente el pilotaje con participantes y la comprobación en visor.
+El archivo CSV conserva el pedido esperado y el realizado, los errores desglosados, las rectificaciones, la condición y el identificador de ensayo. Esta información permite revisar qué respuesta originó cada discrepancia.
+
+## Plan de análisis propuesto
+
+Se excluirán los ensayos de práctica. Para cada participante se calculará la media de errores por ensayo en cada condición. El coste de la llamada se estimará restando la media sin llamada de la media con llamada dentro de cada modalidad.
+
+**Contraste principal = coste en el mostrador − coste en el quiosco.**
+
+Un valor positivo indica un incremento mayor de errores en el mostrador. Una diferencia global de rendimiento entre interfaces, por sí sola, no demuestra interferencia diferencial.
+
+Se propone estimar la interacción mediante un ANOVA de medidas repetidas 2 × 2 e informar de la diferencia de costes y su intervalo de confianza del 95 %. Dado el rango acotado de la puntuación y el reducido número de ensayos por condición, se examinarán la distribución de los contrastes individuales y la posible concentración de puntuaciones en cero. El tiempo se analizará por separado y se interpretará junto con la precisión para detectar posibles intercambios entre rapidez y exactitud.
+
+## Alcance e interpretación
+
+- **Orden de presentación.** Las secuencias del prototipo rotan los bloques de pedidos A–D entre condiciones. Las condiciones mantienen un orden fijo. Antes de recoger datos se debe contrabalancear también su orden para reducir la confusión con la práctica y la fatiga.
+- **Momento de la interferencia.** La llamada comienza después de la modificación. El diseño evalúa la ejecución del pedido ya actualizado bajo doble tarea. Para estudiar específicamente la interferencia durante la actualización habría que manipular el momento de inicio de la llamada.
+- **Especificidad cognitiva.** Una interacción sería compatible con una mayor competencia verbal en el mostrador. También podrían contribuir las claves visuales del quiosco, las demandas motoras y la alternancia de turnos. El diseño no permite atribuir el efecto exclusivamente al bucle fonológico.
+- **Pilotaje.** Se deberá comprobar la inteligibilidad de los audios sintéticos, la equivalencia de los pedidos, la oportunidad de responder a la llamada y el funcionamiento en visor. La semejanza con una cafetería cotidiana no establece por sí misma la validez ecológica de las medidas.
+
+## Acceso al prototipo y reproducibilidad
+
+La versión completa de la demostración se distribuye en [Cafeteria-virtual-prototipo.zip](Cafeteria-virtual-prototipo.zip). Para reproducir la tarea, utilice los archivos contenidos en ese paquete.
+
+1. Descargue y descomprima el archivo. Abra una terminal en la carpeta que contiene `index.html`, `assets`, `css` y `js`.
+2. Con Python 3 instalado, ejecute `python3 -m http.server 8080 --bind 127.0.0.1`. En macOS también puede ejecutar `bash abrir.command`.
+3. Abra [la aplicación local](http://127.0.0.1:8080/), utilice auriculares y conserve el identificador aleatorio. Seleccione **Comenzar sesión** y después **Comenzar ensayo**.
+4. Para explorar ambas interfaces, complete los dos ensayos de práctica. En el mostrador, confirme con la barra espaciadora y registre la respuesta. En el quiosco, seleccione las imágenes y confirme el pedido.
+5. Utilice **Descargar CSV** para exportar los registros. La aplicación puede conservar respuestas en el almacenamiento local del navegador. Evite introducir datos identificativos. Detenga el servidor con Ctrl+C.
+
+El paquete incluye la lógica del diseño en `js/design.js`, la secuencia temporal en `js/engine.js` y el guion en `docs/GUION_VOCES.md`. Con Node.js instalado, las pruebas se ejecutan mediante `node --test tests/design.test.mjs`. Estas comprobaciones evalúan el software. La fiabilidad y la validez de las medidas requieren evaluación empírica.
 
 ## Referencias
 
+Baddeley, A. (2012). Working memory: Theories, models, and controversies. *Annual Review of Psychology, 63*, 1–29. [DOI](https://doi.org/10.1146/annurev-psych-120710-100422)
+
 Baddeley, A. D., & Hitch, G. J. (1974). Working memory. En G. H. Bower (Ed.), *The psychology of learning and motivation* (vol. 8, pp. 47–89). Academic Press. [DOI](https://doi.org/10.1016/S0079-7421%2808%2960452-1)
 
-Salamé, P., & Baddeley, A. (1982). Disruption of short-term memory by unattended speech: Implications for the structure of working memory. *Journal of Verbal Learning and Verbal Behavior, 21*(2), 150–164. [DOI](https://doi.org/10.1016/S0022-5371%2882%2990521-7)
+Salamé, P., & Baddeley, A. D. (1982). Disruption of short-term memory by unattended speech: Implications for the structure of working memory. *Journal of Verbal Learning and Verbal Behavior, 21*(2), 150–164. [DOI](https://doi.org/10.1016/S0022-5371%2882%2990521-7)
 
-## Autoría y licencia
+Strayer, D. L., & Johnston, W. A. (2001). Driven to distraction: Dual-task studies of simulated driving and conversing on a cellular telephone. *Psychological Science, 12*(6), 462–466. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11760132/)
 
-[Información de cita](CITATION.cff) · [Licencia MIT del código propio](LICENSE). La biblioteca [A-Frame](https://github.com/aframevr/aframe) y los recursos de terceros conservan sus licencias respectivas.
+## Cita y licencia
+
+[Metadatos de citación](CITATION.cff) · [Licencia MIT del código propio](LICENSE). A-Frame y los recursos de terceros conservan sus respectivas licencias.
