@@ -1,0 +1,23 @@
+.DS_Store
+.cert/
+__pycache__/
+*.pyc
+.venv/
+
+# Grabaciones originales: se quedan en local, no se suben.
+grabaciones/bruto/*
+!grabaciones/bruto/.gitkeep
+grabaciones/procesadas/*
+!grabaciones/procesadas/.gitkeep
+*.aiff
+*.caf
+
+# Certificados y temporales
+*.pem
+*.log
+
+assets/originales/
+assets/fotos/
+assets/audio/provisional/
+*.csv
+.env*
