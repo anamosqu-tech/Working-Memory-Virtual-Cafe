@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  Si utiliza este software, cite el repositorio y, cuando esté
+  disponible, el DOI de Zenodo asociado a la versión empleada.
+title: >-
+  Memoria de trabajo e interferencia verbal en una cafetería virtual:
+  prototipo experimental
+abstract: >-
+  Demo funcional (A-Frame/WebXR) de un experimento de memoria de trabajo
+  en una cafetería universitaria. El participante escucha un pedido,
+  una actualización, espera la señal y reproduce el pedido final, con o
+  sin conversación telefónica interferente. Incluye el diseño
+  experimental (4 condiciones, 16 ensayos), los estímulos, los guiones
+  de voz, las pruebas automatizadas y scripts de generación de material.
+authors:
+  - family-names: Mosquero
+    given-names: Ana
+repository-code: https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe
+license: MIT
+keywords:
+  - memoria de trabajo
+  - Baddeley
+  - interferencia verbal
+  - cafeteria virtual
+  - A-Frame
+  - WebXR
+  - protocolo experimental

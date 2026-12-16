@@ -1,0 +1,7 @@
+# Dependencias Python de scripts/
+# - generate_icons.py: Pillow
+# - generate_audio.py: sin paquetes pip; requiere ffmpeg/ffprobe en el PATH
+#   y el comando `say` de macOS (voces provisionales).
+# - verificar_audio.py / preparar_voces.py / guion_voces.py / servir_vr.py:
+#   solo biblioteca estándar.
+Pillow>=10.0

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo de un experimento de memoria de trabajo en una cafetería universitaria.">
+  <title>Cafetería UCM · Memoria de trabajo</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a-scene
+    id="scene"
+    embedded
+    loading-screen="enabled: false"
+    renderer="antialias: true; colorManagement: true"
+    vr-mode-ui="enabled: true"
+    background="color: #1B1411"
+    fog="type: exponential; color: #1B1411; density: 0.025"
+  >
+    <a-entity id="rig" position="0 0 1.2">
+      <a-entity
+        id="camera"
+        camera="fov: 62; near: 0.05; far: 60"
+        position="0 1.62 0"
+        look-controls="pointerLockEnabled: false"
+        cursor="rayOrigin: mouse; fuse: false"
+        raycaster="objects: .clickable; far: 30"
+      ></a-entity>
+      <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 30"></a-entity>
+      <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 30"></a-entity>
+    </a-entity>
+  </a-scene>
+
+  <div id="hud">
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-mark">CAFETERÍA UCM</span>
+        <span class="brand-sub">memoria de trabajo · demo</span>
+      </div>
+      <div class="badges">
+        <span id="conditionBadge" class="badge">Sin sesión</span>
+        <span id="trialBadge" class="badge badge-soft">—</span>
+        <span id="williamsBadge" class="badge badge-ghost">Williams —</span>
+      </div>
+      <div id="timerBox" class="timer-box" aria-live="polite">
+        <span class="timer-label">TIEMPO DEL PEDIDO</span>
+        <strong id="timer">—</strong>
+      </div>
+    </header>
+    <div id="statusLine" class="status-line">Pulsa «Comenzar sesión» para preparar la demostración.</div>
+    <div id="hintLine" class="hint-line"></div>
+    <div id="callBadge" class="call-badge hidden">● LLAMADA EN CURSO</div>
+  </div>
+
+  <div id="expBar" class="exp-bar">
+    <button id="btnData" class="ghost small" type="button">Datos</button>
+    <span id="savedCount" class="saved-count">0 ensayos guardados</span>
+    <button id="btnCsv" class="ghost small" type="button">Descargar CSV</button>
+    <button id="btnSettings" class="ghost small" type="button">Ajustes</button>
+  </div>
+
+  <section id="waiterPanel" class="waiter-panel hidden" aria-label="Panel del camarero">
+    <div class="waiter-head">
+      <div>
+        <strong>Camarero</strong>
+        <span>Repite solo lo que ha oído. El tiempo del pedido sigue corriendo.</span>
+      </div>
+      <span id="waiterTimer" class="waiter-timer">0.00 s</span>
+    </div>
+    <div class="waiter-controls">
+      <label>Comida<select id="waiter-comida"></select></label>
+      <label>Guarnición<select id="waiter-guarnicion"></select></label>
+      <label>Bebida<select id="waiter-bebida"></select></label>
+      <label>Postre<select id="waiter-postre"></select></label>
+    </div>
+    <div id="waiterSpeech" class="waiter-speech" aria-live="polite"></div>
+    <div class="waiter-actions">
+      <button id="btnWaiterSpeak" class="secondary small" type="button">Repetir en voz alta</button>
+      <button id="btnWaiterConfirm" class="primary small" type="button">Confirmar pedido · ESPACIO</button>
+    </div>
+  </section>
+
+  <div id="modalLayer" class="modal-layer hidden">
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="assets/aframe.min.js"></script>
+  <script src="js/stimuli-fallback.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
