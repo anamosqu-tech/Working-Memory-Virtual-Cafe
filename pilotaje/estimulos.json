@@ -1,0 +1,361 @@
+{
+  "items": [
+    "un pincho de tortilla",
+    "un sándwich mixto",
+    "unas patatas fritas",
+    "una ensalada",
+    "un refresco de cola",
+    "un refresco de naranja",
+    "un café solo",
+    "un té verde",
+    "un cruasán",
+    "una magdalena de chocolate",
+    "una manzana",
+    "un plátano"
+  ],
+  "categories": [
+    "el plato principal",
+    "el acompañamiento",
+    "el refresco",
+    "la bebida caliente",
+    "la pieza de bollería",
+    "la fruta"
+  ],
+  "questions": [
+    "¿Cómo prepararías un examen en grupo?",
+    "¿Qué cambiarías en la biblioteca de tu facultad?",
+    "¿Cómo organizarías una visita al campus?",
+    "¿Qué actividad propondrías para fin de curso?",
+    "¿Cómo repartirías las tareas de un trabajo?",
+    "¿Qué harías en una hora libre entre clases?",
+    "¿Cómo le explicarías a alguien dónde está el aula?",
+    "¿Qué llevarías a una excursión de la facultad?",
+    "¿Cómo organizarías tu primera semana de clase?"
+  ],
+  "orders": [
+    {
+      "id": "S1-1",
+      "initial": [
+        0,
+        11,
+        7,
+        2
+      ],
+      "pos": 0,
+      "final": [
+        1,
+        11,
+        7,
+        2
+      ],
+      "pedido": "un pincho de tortilla, un plátano, un té verde y unas patatas fritas.",
+      "cambio": "Cambia el plato principal por un sándwich mixto."
+    },
+    {
+      "id": "S1-2",
+      "initial": [
+        8,
+        3,
+        1,
+        4
+      ],
+      "pos": 1,
+      "final": [
+        8,
+        2,
+        1,
+        4
+      ],
+      "pedido": "un cruasán, una ensalada, un sándwich mixto y un refresco de cola.",
+      "cambio": "Cambia el acompañamiento por unas patatas fritas."
+    },
+    {
+      "id": "S1-3",
+      "initial": [
+        3,
+        10,
+        4,
+        7
+      ],
+      "pos": 2,
+      "final": [
+        3,
+        10,
+        5,
+        7
+      ],
+      "pedido": "una ensalada, una manzana, un refresco de cola y un té verde.",
+      "cambio": "Cambia el refresco por un refresco de naranja."
+    },
+    {
+      "id": "S1-4",
+      "initial": [
+        1,
+        5,
+        8,
+        6
+      ],
+      "pos": 3,
+      "final": [
+        1,
+        5,
+        8,
+        7
+      ],
+      "pedido": "un sándwich mixto, un refresco de naranja, un cruasán y un café solo.",
+      "cambio": "Cambia la bebida caliente por un té verde."
+    },
+    {
+      "id": "S2-1",
+      "initial": [
+        9,
+        10,
+        7,
+        3
+      ],
+      "pos": 0,
+      "final": [
+        8,
+        10,
+        7,
+        3
+      ],
+      "pedido": "una magdalena de chocolate, una manzana, un té verde y una ensalada.",
+      "cambio": "Cambia la pieza de bollería por un cruasán."
+    },
+    {
+      "id": "S2-2",
+      "initial": [
+        4,
+        10,
+        1,
+        9
+      ],
+      "pos": 1,
+      "final": [
+        4,
+        11,
+        1,
+        9
+      ],
+      "pedido": "un refresco de cola, una manzana, un sándwich mixto y una magdalena de chocolate.",
+      "cambio": "Cambia la fruta por un plátano."
+    },
+    {
+      "id": "S2-3",
+      "initial": [
+        10,
+        7,
+        1,
+        2
+      ],
+      "pos": 2,
+      "final": [
+        10,
+        7,
+        0,
+        2
+      ],
+      "pedido": "una manzana, un té verde, un sándwich mixto y unas patatas fritas.",
+      "cambio": "Cambia el plato principal por un pincho de tortilla."
+    },
+    {
+      "id": "S2-4",
+      "initial": [
+        5,
+        1,
+        9,
+        2
+      ],
+      "pos": 3,
+      "final": [
+        5,
+        1,
+        9,
+        3
+      ],
+      "pedido": "un refresco de naranja, un sándwich mixto, una magdalena de chocolate y unas patatas fritas.",
+      "cambio": "Cambia el acompañamiento por una ensalada."
+    },
+    {
+      "id": "S3-1",
+      "initial": [
+        5,
+        2,
+        10,
+        6
+      ],
+      "pos": 0,
+      "final": [
+        4,
+        2,
+        10,
+        6
+      ],
+      "pedido": "un refresco de naranja, unas patatas fritas, una manzana y un café solo.",
+      "cambio": "Cambia el refresco por un refresco de cola."
+    },
+    {
+      "id": "S3-2",
+      "initial": [
+        9,
+        7,
+        4,
+        0
+      ],
+      "pos": 1,
+      "final": [
+        9,
+        6,
+        4,
+        0
+      ],
+      "pedido": "una magdalena de chocolate, un té verde, un refresco de cola y un pincho de tortilla.",
+      "cambio": "Cambia la bebida caliente por un café solo."
+    },
+    {
+      "id": "S3-3",
+      "initial": [
+        6,
+        3,
+        9,
+        10
+      ],
+      "pos": 2,
+      "final": [
+        6,
+        3,
+        8,
+        10
+      ],
+      "pedido": "un café solo, una ensalada, una magdalena de chocolate y una manzana.",
+      "cambio": "Cambia la pieza de bollería por un cruasán."
+    },
+    {
+      "id": "S3-4",
+      "initial": [
+        1,
+        8,
+        5,
+        10
+      ],
+      "pos": 3,
+      "final": [
+        1,
+        8,
+        5,
+        11
+      ],
+      "pedido": "un sándwich mixto, un cruasán, un refresco de naranja y una manzana.",
+      "cambio": "Cambia la fruta por un plátano."
+    },
+    {
+      "id": "S4-1",
+      "initial": [
+        1,
+        6,
+        10,
+        3
+      ],
+      "pos": 0,
+      "final": [
+        0,
+        6,
+        10,
+        3
+      ],
+      "pedido": "un sándwich mixto, un café solo, una manzana y una ensalada.",
+      "cambio": "Cambia el plato principal por un pincho de tortilla."
+    },
+    {
+      "id": "S4-2",
+      "initial": [
+        1,
+        2,
+        8,
+        5
+      ],
+      "pos": 1,
+      "final": [
+        1,
+        3,
+        8,
+        5
+      ],
+      "pedido": "un sándwich mixto, unas patatas fritas, un cruasán y un refresco de naranja.",
+      "cambio": "Cambia el acompañamiento por una ensalada."
+    },
+    {
+      "id": "S4-3",
+      "initial": [
+        11,
+        7,
+        4,
+        3
+      ],
+      "pos": 2,
+      "final": [
+        11,
+        7,
+        5,
+        3
+      ],
+      "pedido": "un plátano, un té verde, un refresco de cola y una ensalada.",
+      "cambio": "Cambia el refresco por un refresco de naranja."
+    },
+    {
+      "id": "S4-4",
+      "initial": [
+        8,
+        5,
+        0,
+        7
+      ],
+      "pos": 3,
+      "final": [
+        8,
+        5,
+        0,
+        6
+      ],
+      "pedido": "un cruasán, un refresco de naranja, un pincho de tortilla y un té verde.",
+      "cambio": "Cambia la bebida caliente por un café solo."
+    },
+    {
+      "id": "P1",
+      "initial": [
+        0,
+        2,
+        4,
+        8
+      ],
+      "pos": 2,
+      "final": [
+        0,
+        2,
+        5,
+        8
+      ],
+      "pedido": "un pincho de tortilla, unas patatas fritas, un refresco de cola y un cruasán.",
+      "cambio": "Cambia el refresco por un refresco de naranja."
+    },
+    {
+      "id": "P2",
+      "initial": [
+        11,
+        7,
+        3,
+        1
+      ],
+      "pos": 0,
+      "final": [
+        10,
+        7,
+        3,
+        1
+      ],
+      "pedido": "un plátano, un té verde, una ensalada y un sándwich mixto.",
+      "cambio": "Cambia la fruta por una manzana."
+    }
+  ]
+}

@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Demo de un experimento de memoria de trabajo en una cafetería universitaria.">
+  <meta name="description" content="Pilotaje de memoria de trabajo en cafetería">
   <title>Cafetería UCM · Memoria de trabajo</title>
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="pilotaje/style.css">
 </head>
-<body>
+<body data-pilot="true">
   <a-scene
     id="scene"
     embedded
     loading-screen="enabled: false"
     renderer="antialias: true; colorManagement: true"
-    vr-mode-ui="enabled: true"
+    vr-mode-ui="enabled: false"
     background="color: #1B1411"
     fog="type: exponential; color: #1B1411; density: 0.025"
   >
@@ -23,72 +23,42 @@
         camera="fov: 62; near: 0.05; far: 60"
         position="0 1.62 0"
         look-controls="pointerLockEnabled: false"
-        cursor="rayOrigin: mouse; fuse: false"
+
         raycaster="objects: .clickable; far: 30"
       ></a-entity>
       <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 30"></a-entity>
       <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 30"></a-entity>
     </a-entity>
   </a-scene>
-
-  <div id="hud">
-    <header class="hud-top">
-      <div class="brand">
-        <span class="brand-mark">CAFETERÍA UCM</span>
-        <span class="brand-sub">memoria de trabajo · demo</span>
-      </div>
-      <div class="badges">
-        <span id="conditionBadge" class="badge">Sin sesión</span>
-        <span id="trialBadge" class="badge badge-soft">—</span>
-        <span id="williamsBadge" class="badge badge-ghost">Williams —</span>
-      </div>
-      <div id="timerBox" class="timer-box" aria-live="polite">
-        <span class="timer-label">TIEMPO DEL PEDIDO</span>
-        <strong id="timer">—</strong>
-      </div>
-    </header>
-    <div id="statusLine" class="status-line">Pulsa «Comenzar sesión» para preparar la demostración.</div>
-    <div id="hintLine" class="hint-line"></div>
-    <div id="callBadge" class="call-badge hidden">● LLAMADA EN CURSO</div>
+<main>
+<section id="panel">
+  <small>UCM &nbsp; / &nbsp; NEUROCIENCIA &nbsp; · &nbsp; PILOTAJE</small>
+  <h1>Cafetería virtual</h1>
+  <p id="statusLine" role="status">Preparando el entorno…</p>
+  <div id="setup">
+    <label>Código de sesión (1–64) <input id="pid" type="number" min="1" max="64" value="1"></label>
+    <p>Dos prácticas y cuatro bloques de cuatro pedidos. Utiliza auriculares.</p>
+    <details><summary>Grabaciones y micrófono</summary>
+      <p>Sin archivos se utiliza la voz del navegador, solo para demostración. Para sincronizar la llamada, carga las 45 locuciones WAV y el ambiente WAV.</p>
+      <input id="files" type="file" multiple accept=".wav">
+      <label><input id="consent" type="checkbox"> Hay consentimiento específico para grabar las respuestas en este equipo.</label>
+    </details>
+    <button id="open" disabled>Abrir sesión</button>
+    <a href="./demo.html">Demo anterior</a>
   </div>
-
-  <div id="expBar" class="exp-bar">
-    <button id="btnData" class="ghost small" type="button">Datos</button>
-    <span id="savedCount" class="saved-count">0 ensayos guardados</span>
-    <button id="btnCsv" class="ghost small" type="button">Descargar CSV</button>
-    <button id="btnSettings" class="ghost small" type="button">Ajustes</button>
+  <div id="ready" hidden>
+    <p id="message"></p>
+    <button id="start">Empezar ensayo</button>
+    <button id="vr" hidden>Entrar en VR</button>
+    <button id="export" hidden>Descargar CSV</button>
+    <button id="review" hidden>Codificar respuestas</button>
+    <button id="close">Salir</button>
   </div>
-
-  <section id="waiterPanel" class="waiter-panel hidden" aria-label="Panel del camarero">
-    <div class="waiter-head">
-      <div>
-        <strong>Camarero</strong>
-        <span>Repite solo lo que ha oído. El tiempo del pedido sigue corriendo.</span>
-      </div>
-      <span id="waiterTimer" class="waiter-timer">0.00 s</span>
-    </div>
-    <div class="waiter-controls">
-      <label>Comida<select id="waiter-comida"></select></label>
-      <label>Guarnición<select id="waiter-guarnicion"></select></label>
-      <label>Bebida<select id="waiter-bebida"></select></label>
-      <label>Postre<select id="waiter-postre"></select></label>
-    </div>
-    <div id="waiterSpeech" class="waiter-speech" aria-live="polite"></div>
-    <div class="waiter-actions">
-      <button id="btnWaiterSpeak" class="secondary small" type="button">Repetir en voz alta</button>
-      <button id="btnWaiterConfirm" class="primary small" type="button">Confirmar pedido · ESPACIO</button>
-    </div>
-  </section>
-
-  <div id="modalLayer" class="modal-layer hidden">
-    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div id="modalContent"></div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <script src="js/stimuli-fallback.js"></script>
-  <script type="module" src="assets/aframe.min.js"></script>
-</body>
-</html>
+  <div id="coding" hidden></div>
+  <button id="retry" hidden>Reintentar guardado</button>
+</section>
+<div id="menu" hidden><div id="grid"></div><button id="confirm" aria-label="Confirmar pedido">✓</button></div>
+</main>
+<script type="module" src="assets/aframe.min.js"></script>
+<script type="module" src="pilotaje/app.js"></script>
+</body></html>

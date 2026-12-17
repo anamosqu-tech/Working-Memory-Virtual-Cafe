@@ -21,3 +21,4 @@ assets/fotos/
 assets/audio/provisional/
 *.csv
 .env*
+prueba-*.png

@@ -1,127 +1,54 @@
-# Interferencia verbal y memoria de trabajo en una cafetería virtual
+# Memoria de trabajo en una cafetería virtual
 
-**Efecto de una llamada simulada sobre la precisión de un pedido actualizado según la modalidad de respuesta**
+**Rama de pilotaje · Pruebas técnicas con datos ficticios**
 
-Ana Mosquero · Máster en Neurociencia · Universidad Complutense de Madrid  
-Procedimientos Experimentales · Curso 2026–2027
+Máster en Neurociencia · Universidad Complutense de Madrid · Procedimientos Experimentales
 
-**Propuesta de investigación y prototipo experimental en fase de desarrollo.** El proyecto se encuentra en fase previa al pilotaje. No se presentan datos de participantes.
+[Procedimiento y anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Materiales y locuciones](pilotaje/estimulos.json) · [Demostración anterior](DEMO.md)
 
-## Protocolo para pilotaje · 17 de diciembre de 2026
+El estudio examina si una llamada telefónica reduce la precisión de un pedido actualizado en mayor medida cuando se comunica oralmente que cuando se seleccionan imágenes en un quiosco. La medida principal es el número de productos correctos al confirmar (0–4). Se registran por separado las adiciones y el tiempo de ejecución.
 
-[Leer el procedimiento y el anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Descargar el Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Consultar tareas pendientes](docs/Pendientes_Cafeteria_Virtual.md)
+## Probar en Mac
 
-¿Atender una llamada reduce más la precisión del pedido cuando se habla con el camarero que cuando se seleccionan fotografías en un quiosco?
+1. [Descargar la rama pilotaje en ZIP](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/archive/refs/heads/pilotaje.zip) y descomprimirla. El ZIP que se encuentra dentro es una versión histórica.
+2. En la carpeta descomprimida, ejecutar `bash abrir.command` desde Terminal con Python 3 instalado. También se puede ejecutar `python3 -m http.server 8080 --bind 127.0.0.1` y abrir [la aplicación local](http://127.0.0.1:8080/).
+3. Seleccionar un código del 1 al 64 y pulsar **Abrir sesión**. Sin archivos se usa la voz española del navegador. Se necesita una voz instalada. En este modo la duración del intervalo varía y no se reproduce ambiente. Usar solo para familiarización técnica.
+4. Escuchar con auriculares. Al oír la señal, pedir en voz alta o seleccionar imágenes. Pulsar de nuevo para retirar una selección. Se puede confirmar con cualquier número de productos. Si hay llamada, contestar mientras se realiza el pedido.
+5. Descargar el CSV. Al completar los 18 ensayos, usar **Codificar respuestas** para revisar el audio, marcar los productos finales del mostrador y registrar la participación telefónica. Guardar cada ensayo revisado y volver a descargar el CSV. Sin audio se necesitan anotaciones externas.
 
-Se prevé un diseño intrasujeto 2 × 2 con 64 participantes, dos prácticas y 16 ensayos experimentales por persona. Cada participante realizará cuatro pedidos en cada combinación de modalidad y llamada. La medida principal será el número de productos correctos al confirmar. El tiempo de ejecución será secundario.
+La sesión se recupera con el mismo código, navegador, perfil, dirección y puerto. Si se cambia de localhost a 127.0.0.1, se abre otro almacenamiento. Evitar pestañas simultáneas. Una recarga durante el ensayo obliga a repetir el ensayo en curso. Los completados se conservan en IndexedDB, sujeto al espacio y a la política de borrado del navegador.
 
-**La [demostración publicada](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/) corresponde a una versión anterior.** Utilícese solo para familiarización con datos ficticios. Falta validar el guardado y la recuperación de los registros.
+## Diseño
 
-| Aspecto | Protocolo para pilotaje | Demostración actual |
+| Condición | Tarea | Interferencia |
 |---|---|---|
-| Materiales | Cuatro productos de seis categorías disponibles y una sustitución por ensayo | Cuatro categorías con sustituciones o eliminaciones |
-| Llamada | La pregunta termina al sonar la señal | La llamada comienza con la señal |
-| Apoyo visual y confirmación | Misma carta fotográfica y mismo botón en ambas modalidades | Iconos en el quiosco y carta opcional en el mostrador, con controles diferentes |
-| Orden | Cuatro secuencias de Williams y rotación independiente de los conjuntos de pedidos | Condiciones en orden fijo y rotación de los materiales |
-| Registro | Aciertos, adiciones, tiempo y participación. Audio con consentimiento específico y marcas sincronizadas para el pilotaje | Errores por categoría, tiempos y participación en un CSV local, sin grabación sincronizada |
+| A | Mostrador | Sin llamada |
+| B | Mostrador | Con llamada |
+| C | Quiosco | Sin llamada |
+| D | Quiosco | Con llamada |
 
-El protocolo describe el estudio previsto. Los apartados siguientes documentan el fundamento y la versión de demostración que se puede ejecutar hoy.
+Dos prácticas equilibradas, una con llamada. Después, cuatro bloques de cuatro ensayos. Las secuencias ABDC, BCAD, CDBA y DACB se cruzan con cuatro rotaciones de materiales, con cuatro códigos por combinación. Asignar los códigos al azar sin reemplazo. El orden de los pedidos dentro de cada bloque varía de forma reproducible. Las ocho preguntas rotan entre B y D.
 
-## Resumen de la demostración
+Cada pedido contiene cuatro de seis categorías. Cada bloque incluye una sustitución en cada posición. Hay 10 u 11 apariciones por categoría en los 16 ensayos. La rotación iguala la exposición entre condiciones a nivel de grupo. La carta contiene 12 imágenes generadas, dos por categoría. Deben comprobarse el reconocimiento, la familiaridad y la dificultad. Quedan por equilibrar las frecuencias de productos individuales y por revisar si dos alternativas facilitan la sustitución.
 
-Mantener un pedido en memoria mientras se incorpora un cambio de última hora exige conservar la información que sigue siendo pertinente y sustituir o descartar parte de la instrucción inicial. Una demanda verbal concurrente durante la respuesta podría dificultar la ejecución de esta tarea. El objetivo del estudio es determinar si el coste de atender una llamada simulada varía según el pedido se comunique oralmente en un mostrador o se introduzca mediante imágenes en un quiosco virtual.
+## Audio y sincronización
 
-Se propone un diseño factorial intrasujeto 2 × 2 en población universitaria. La variable principal será el número de categorías del pedido final que difieran de la instrucción actualizada. La hipótesis principal predice que la llamada producirá un incremento mayor de los errores en el mostrador que en el quiosco. El tiempo de ejecución se analizará como medida secundaria.
+En **Grabaciones y micrófono**, seleccionar juntos 46 archivos WAV locales. El [guion](pilotaje/guion.md) especifica los nombres. Recortar el silencio inicial y final, igualar intensidad y revisar inteligibilidad. Utilizar la misma hablante para los pedidos y una interlocutora estable para las preguntas. El ambiente debe poder repetirse sin discontinuidades.
 
-## Fundamento teórico
+En modo WAV se programan el pedido, 2 s de retención y el cambio. El intervalo común se fija provisionalmente a la duración de la pregunta más larga de las nueve, redondeada al alza a décimas. Cada pregunta termina en el inicio programado del pitido. Comprobar acústicamente las latencias reales del equipo y el ajuste del final de la voz. La presentación visual puede retrasarse respecto al reloj de audio.
 
-El modelo multicomponente de memoria de trabajo distingue los procesos de mantenimiento temporal de información verbal y visoespacial de las funciones de control que coordinan la actividad concurrente (Baddeley y Hitch, 1974; Baddeley, 2012). En ambas modalidades, el participante escucha el pedido y su modificación. La diferencia experimental aparece al recuperar y comunicar el contenido actualizado.
+El micrófono es opcional, requiere permiso del navegador y consentimiento específico. En los ensayos orales o con llamada se graba desde antes del pedido hasta la confirmación. Los audios quedan en el navegador y no se incluyen en el CSV. El desplazamiento de la señal en el audio es una estimación con el reloj de Web Audio. Validarlo antes de interpretar el solapamiento. La aplicación carece de control de acceso y copia segura de grabaciones. Antes de recoger datos reales hay que establecer custodia, acceso, conservación y eliminación y completar las autorizaciones.
 
-En el mostrador, el participante debe formular oralmente el pedido y coordinar su producción con los turnos de la llamada. En el quiosco, las imágenes proporcionan claves de reconocimiento, aunque la búsqueda visual y la selección manual también requieren atención. Esta comparación permite examinar en qué medida la modalidad de respuesta modifica la interferencia de una segunda tarea verbal.
+## Datos
 
-La distinción entre escuchar y participar en una conversación es relevante. Salamé y Baddeley (1982) estudiaron la interferencia del habla desatendida sobre el recuerdo inmediato. Por su parte, Strayer y Johnston (2001) investigaron las demandas atencionales de conversar por teléfono durante la conducción simulada. Estos antecedentes justifican examinar tanto la competencia por recursos verbales como las exigencias de coordinación entre tareas. Su contribución relativa sigue siendo una pregunta abierta en este paradigma.
+El CSV usa UTF-8 y punto y coma. Filtrar por `practica=0` para el análisis principal. Los índices de productos empiezan en 0 y siguen el orden de la carta por filas. Las respuestas orales pendientes quedan vacías. Cada producto correcto cuenta una vez. Las adiciones son las selecciones que exceden las coincidencias con el objetivo. La interfaz permite una unidad por producto.
 
-## Objetivos e hipótesis
+Los tiempos se expresan en segundos. La señal, el inicio de pregunta y la confirmación se refieren al reloj de audio de la página. Las acciones, primera respuesta y límites de voz se expresan respecto al pitido. El tiempo de ejecución termina al confirmar. Para evaluar la coincidencia se registra una ventana de respuesta telefónica y se comprueba si intersecta el intervalo entre la primera acción y la confirmación. Las pausas internas pueden sobreestimar la coincidencia. Las categorías de llamada son contesta, no contesta, sin oportunidad, pendiente y no aplicable. La ausencia de marcas deja la coincidencia indeterminada.
 
-| Contraste | Predicción |
-| --- | --- |
-| Interacción entre modalidad y llamada, contraste principal | El incremento de errores asociado a la llamada será mayor en el mostrador que en el quiosco. |
-| Efecto medio de la llamada | Se espera un mayor número de errores con llamada en el conjunto de las dos modalidades. |
-| Tiempo de ejecución, contraste secundario | Se prevé una mayor duración de la respuesta con llamada. Se explorará si este incremento varía entre modalidades. |
+## Verificación
 
-## Método de la demostración
+Ejecutar `node --test tests/*.mjs` con Node 22 o posterior. Las pruebas incluyen las 64 asignaciones, los 18 pedidos, un reloj simulado, un fallo de escritura y la comparación del CSV tras una recarga simulada. La prueba adicional [en Chromium](tests/navegador.py) requiere un servidor local en 127.0.0.1 puerto 8080, Python con Playwright y Chromium instalado mediante Playwright. Ejecutar `python3 tests/navegador.py` desde la raíz. Utiliza audio y micrófono ficticios.
 
-### Participantes y diseño
+Pendientes de verificación presencial quedan el navegador, el visor WebXR con mandos, la latencia audiovisual, la inteligibilidad y la recuperación de registros en el equipo definitivo. Antes del piloto fijar el criterio de coincidencia y definir la falta de oportunidad. La comprobación de software no demuestra la validez experimental.
 
-Se prevé reclutar estudiantes universitarios. Antes de iniciar la recogida de datos se deberán especificar los criterios de selección, justificar el tamaño muestral para el contraste principal y concretar el procedimiento de consentimiento informado y protección de datos.
-
-Cada participante completará dos ensayos de práctica y dieciséis experimentales. Los dos factores intrasujeto son la modalidad de respuesta y la presencia de una llamada simulada durante la ejecución.
-
-| Modalidad de respuesta | Sin llamada | Con llamada |
-| --- | ---: | ---: |
-| Mostrador · producción oral | 4 ensayos | 4 ensayos |
-| Quiosco · selección mediante imágenes | 4 ensayos | 4 ensayos |
-
-### Estímulos y procedimiento
-
-El [catálogo de estímulos](estimulos.json) incluye 24 productos distribuidos en cuatro categorías del prototipo. Cada pedido inicial contiene una comida, una guarnición, una bebida y un postre. Una segunda instrucción introduce una sustitución o una cancelación. La ampliación a seis categorías corresponde a una versión del protocolo pendiente de implementación.
-
-1. **Codificación.** El participante escucha el pedido inicial.
-2. **Actualización.** Tras una pausa de 700 ms, escucha la modificación y debe mantener el resto del pedido.
-3. **Ejecución.** Dos segundos después de finalizar la modificación, una señal marca el inicio del cronometraje y, en las condiciones correspondientes, de la llamada simulada. El participante comunica el pedido o selecciona los productos en el quiosco.
-4. **Confirmación.** El cronometraje finaliza al confirmar la respuesta. En el mostrador, el experimentador registra a continuación el pedido verbal. En el quiosco, el programa registra la selección.
-
-En el ensayo A1 se solicitan una hamburguesa vegetal, patatas fritas, agua y una manzana. La segunda instrucción sustituye el agua por zumo de naranja. Si el participante conserva los otros tres productos y pide agua, obtiene un error en la categoría de bebida. La respuesta es compatible con la persistencia del elemento inicial, aunque la puntuación agregada no identifica por sí sola el mecanismo del error.
-
-### Variables y registro
-
-| Medida | Definición operativa |
-| --- | --- |
-| Errores por ensayo, variable principal | Suma de categorías con discrepancia respecto al pedido actualizado, de 0 a 4. Tras una cancelación, dejar vacía la categoría correspondiente es correcto. |
-| Tiempo de ejecución | Intervalo entre la señal de respuesta y la confirmación, expresado en segundos. Incluye la producción oral o las acciones de selección, según la modalidad. |
-| Participación en la llamada | Registro de si el participante respondió, no respondió, careció de oportunidad o realizó un ensayo sin llamada. Permite valorar la exposición efectiva a la tarea secundaria. |
-
-El archivo CSV conserva el pedido esperado y el realizado, los errores desglosados, las rectificaciones, la condición y el identificador de ensayo. Esta información permite revisar qué respuesta originó cada discrepancia.
-
-## Plan de análisis de la versión anterior
-
-Se excluirán los ensayos de práctica. Para cada participante se calculará la media de errores por ensayo en cada condición. El coste de la llamada se estimará restando la media sin llamada de la media con llamada dentro de cada modalidad.
-
-**Contraste principal = coste en el mostrador − coste en el quiosco.**
-
-Un valor positivo indica un incremento mayor de errores en el mostrador. Una diferencia global de rendimiento entre interfaces, por sí sola, no demuestra interferencia diferencial.
-
-Se propone estimar la interacción mediante un ANOVA de medidas repetidas 2 × 2 e informar de la diferencia de costes y su intervalo de confianza del 95 %. Dado el rango acotado de la puntuación y el reducido número de ensayos por condición, se examinarán la distribución de los contrastes individuales y la posible concentración de puntuaciones en cero. El tiempo se analizará por separado y se interpretará junto con la precisión para detectar posibles intercambios entre rapidez y exactitud.
-
-## Alcance e interpretación
-
-- **Orden de presentación.** Las secuencias del prototipo rotan los bloques de pedidos A–D entre condiciones. Las condiciones mantienen un orden fijo. Antes de recoger datos se debe contrabalancear también su orden para reducir la confusión con la práctica y la fatiga.
-- **Momento de la interferencia.** La llamada comienza después de la modificación. El diseño evalúa la ejecución del pedido ya actualizado bajo doble tarea. Para estudiar específicamente la interferencia durante la actualización habría que manipular el momento de inicio de la llamada.
-- **Especificidad cognitiva.** Una interacción sería compatible con una mayor competencia verbal en el mostrador. También podrían contribuir las claves visuales del quiosco, las demandas motoras y la alternancia de turnos. El diseño no permite atribuir el efecto exclusivamente al bucle fonológico.
-- **Pilotaje.** Se deberá comprobar la inteligibilidad de los audios sintéticos, la equivalencia de los pedidos, la oportunidad de responder a la llamada y el funcionamiento en visor. La semejanza con una cafetería cotidiana no establece por sí misma la validez ecológica de las medidas.
-
-## Acceso al prototipo y reproducibilidad
-
-Para reproducir la demostración actual, descargue [la rama principal en ZIP](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/archive/refs/heads/main.zip). El [paquete anterior](Cafeteria-virtual-prototipo.zip) conserva una versión previa de la documentación y del cargador gráfico.
-
-1. Descargue y descomprima el archivo. Abra una terminal en la carpeta que contiene `index.html`, `assets`, `css` y `js`.
-2. Con Python 3 instalado, ejecute `python3 -m http.server 8080 --bind 127.0.0.1`. En macOS también puede ejecutar `bash abrir.command`.
-3. Abra [la aplicación local](http://127.0.0.1:8080/), utilice auriculares y conserve el identificador aleatorio. Seleccione **Comenzar sesión** y después **Comenzar ensayo**.
-4. Para explorar ambas interfaces, complete los dos ensayos de práctica. En el mostrador, confirme con la barra espaciadora y registre la respuesta. En el quiosco, seleccione las imágenes y confirme el pedido.
-5. Utilice **Descargar CSV** para exportar los registros. La aplicación puede conservar respuestas en el almacenamiento local del navegador. Evite introducir datos identificativos. Detenga el servidor con Ctrl+C.
-
-El paquete incluye la lógica del diseño en `js/design.js`, la secuencia temporal en `js/engine.js` y el guion en `docs/GUION_VOCES.md`. Con Node.js instalado, las pruebas se ejecutan mediante `node --test tests/design.test.mjs`. Estas comprobaciones evalúan el software. La fiabilidad y la validez de las medidas requieren evaluación empírica.
-
-## Referencias
-
-Baddeley, A. (2012). Working memory: Theories, models, and controversies. *Annual Review of Psychology, 63*, 1–29. [DOI](https://doi.org/10.1146/annurev-psych-120710-100422)
-
-Baddeley, A. D., & Hitch, G. J. (1974). Working memory. En G. H. Bower (Ed.), *The psychology of learning and motivation* (vol. 8, pp. 47–89). Academic Press. [DOI](https://doi.org/10.1016/S0079-7421%2808%2960452-1)
-
-Salamé, P., & Baddeley, A. D. (1982). Disruption of short-term memory by unattended speech: Implications for the structure of working memory. *Journal of Verbal Learning and Verbal Behavior, 21*(2), 150–164. [DOI](https://doi.org/10.1016/S0022-5371%2882%2990521-7)
-
-Strayer, D. L., & Johnston, W. A. (2001). Driven to distraction: Dual-task studies of simulated driving and conversing on a cellular telephone. *Psychological Science, 12*(6), 462–466. [PubMed](https://pubmed.ncbi.nlm.nih.gov/11760132/)
-
-## Cita y licencia
-
-[Metadatos de citación](CITATION.cff) · [Licencia MIT del código propio](LICENSE). A-Frame y los recursos de terceros conservan sus respectivas licencias.
+La [lista original de tareas](docs/Pendientes_Cafeteria_Virtual.md) y [la descripción anterior](DEMO.md) documentan el punto de partida en main. El prototipo anterior se conserva en demo.html.
