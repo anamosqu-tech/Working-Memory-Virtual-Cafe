@@ -1,24 +1,34 @@
 # Memoria de trabajo en una cafetería virtual
 
-**Rama de pilotaje · Pruebas técnicas con datos ficticios**
+**Propuesta de investigación · Máster en Neurociencia**
 
-Máster en Neurociencia · Universidad Complutense de Madrid · Procedimientos Experimentales
+Universidad Complutense de Madrid · Procedimientos Experimentales
 
-[Procedimiento y anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Materiales y locuciones](pilotaje/estimulos.json) · [Demostración anterior](DEMO.md)
+[Protocolo y anexos A–C](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Carta de 18 productos](docs/Carta_18_productos.csv) · [Matriz de 178 productos](docs/Matriz_cafeteria.html)
+
+## Propuesta teórica
+
+La carta provisional incluye seis categorías con tres productos cada una. La elección se apoya en estudios de consumo en el campus, el proyecto PROCOPE de la UCM y normas psicolingüísticas. La matriz se puede descargar y abrir en el navegador. Los datos del anexo I de Meilán y Díaz (2010) se aplican solo a las seis correspondencias directas de la carta. Tres son genéricas y nueve carecen de entrada.
+
+El estudio prevé el audio integrado del visor y la espacialización del entorno según [Cucinella et al. (2026)](https://doi.org/10.2196/84893). La voz frontal del pedido y la presentación centrada de la llamada son adaptaciones propias. La selección definitiva, las grabaciones, la comprobación en Praat y el pilotaje se describen como trabajo futuro.
 
 El estudio examina si una llamada telefónica reduce la precisión de un pedido actualizado en mayor medida cuando se comunica oralmente que cuando se seleccionan imágenes en un quiosco. La medida principal es el número de productos correctos al confirmar (0–4). Se registran por separado las adiciones y el tiempo de ejecución.
 
-## Probar en Mac
+## Alcance de la demostración técnica
+
+El [simulador de esta rama](index.html) conserva [12 imágenes y sus pedidos](pilotaje/estimulos.json). Envía el sonido a la salida seleccionada en el dispositivo. La espacialización dinámica, las 18 imágenes y las grabaciones definitivas quedan pendientes. Los archivos de la [demostración anterior](DEMO.md) son históricos. Ninguna de las dos versiones se ha validado con participantes.
+
+### Probar en Mac
 
 1. [Descargar la rama pilotaje en ZIP](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/archive/refs/heads/pilotaje.zip) y descomprimirla. El ZIP que se encuentra dentro es una versión histórica.
 2. En la carpeta descomprimida, ejecutar `bash abrir.command` desde Terminal con Python 3 instalado. También se puede ejecutar `python3 -m http.server 8080 --bind 127.0.0.1` y abrir [la aplicación local](http://127.0.0.1:8080/).
 3. Seleccionar un código del 1 al 64 y pulsar **Abrir sesión**. Sin archivos se usa la voz española del navegador. Se necesita una voz instalada. En este modo la duración del intervalo varía y no se reproduce ambiente. Usar solo para familiarización técnica.
-4. Escuchar con auriculares. Al oír la señal, pedir en voz alta o seleccionar imágenes. Pulsar de nuevo para retirar una selección. Se puede confirmar con cualquier número de productos. Si hay llamada, contestar mientras se realiza el pedido.
+4. En el visor, seleccionar su sistema de audio integrado. Al oír la señal, pedir en voz alta o seleccionar imágenes. Pulsar de nuevo para retirar una selección. Se puede confirmar con cualquier número de productos. Si hay llamada, contestar mientras se realiza el pedido.
 5. Descargar el CSV. Al completar los 18 ensayos, usar **Codificar respuestas** para revisar el audio, marcar los productos finales del mostrador y registrar la participación telefónica. Guardar cada ensayo revisado y volver a descargar el CSV. Sin audio se necesitan anotaciones externas.
 
 La sesión se recupera con el mismo código, navegador, perfil, dirección y puerto. Si se cambia de localhost a 127.0.0.1, se abre otro almacenamiento. Evitar pestañas simultáneas. Una recarga durante el ensayo obliga a repetir el ensayo en curso. Los completados se conservan en IndexedDB, sujeto al espacio y a la política de borrado del navegador.
 
-## Diseño
+## Diseño de la demostración
 
 | Condición | Tarea | Interferencia |
 |---|---|---|

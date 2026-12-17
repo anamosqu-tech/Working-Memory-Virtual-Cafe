@@ -1,3 +1,5 @@
+> Archivo histórico de la primera demostración. El [protocolo vigente](Procedimiento_Cafeteria_Virtual_Pilotaje.md) describe dos hablantes y el sistema de audio integrado del visor.
+
 # Guion maestro de voces
 
 Generado desde `estimulos.json`. **No editar a mano**: si cambia un pedido, vuelve a ejecutar `python3 scripts/guion_voces.py`.
@@ -84,3 +86,4 @@ Misma voz en las siete frases. Se graban seguidas, en el mismo sitio, para que s
 ## Pendiente
 
 El pedido **A1** sigue pendiente de decisión: el guion actual nombra cuatro productos, pero el quiosco real no permite elegir patatas fritas sueltas ni manzana. No grabar A1 hasta que se cierre esa decisión (ver `docs/PENDIENTES.md`).
+

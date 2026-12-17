@@ -1,4 +1,6 @@
-# Guion de grabación
+# Guion técnico de la demostración de 12 productos
+
+Para el estudio teórico de 18 productos, consultar los [anexos B y C](../docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md). Las locuciones de esta tabla son provisionales.
 
 | Archivo | Locución |
 |---|---|
