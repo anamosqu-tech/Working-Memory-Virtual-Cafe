@@ -7,7 +7,27 @@ Procedimientos Experimentales · Curso 2026–2027
 
 **Propuesta de investigación y prototipo experimental en fase de desarrollo.** El proyecto se encuentra en fase previa al pilotaje. No se presentan datos de participantes.
 
-## Resumen
+## Protocolo para pilotaje · 17 de diciembre de 2026
+
+[Leer el procedimiento y el anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Descargar el Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Consultar tareas pendientes](docs/Pendientes_Cafeteria_Virtual.md)
+
+¿Atender una llamada reduce más la precisión del pedido cuando se habla con el camarero que cuando se seleccionan fotografías en un quiosco?
+
+Se prevé un diseño intrasujeto 2 × 2 con 64 participantes, dos prácticas y 16 ensayos experimentales por persona. Cada participante realizará cuatro pedidos en cada combinación de modalidad y llamada. La medida principal será el número de productos correctos al confirmar. El tiempo de ejecución será secundario.
+
+**La [demostración publicada](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/) corresponde a una versión anterior.** Utilícese solo para familiarización con datos ficticios. Falta validar el guardado y la recuperación de los registros.
+
+| Aspecto | Protocolo para pilotaje | Demostración actual |
+|---|---|---|
+| Materiales | Cuatro productos de seis categorías disponibles y una sustitución por ensayo | Cuatro categorías con sustituciones o eliminaciones |
+| Llamada | La pregunta termina al sonar la señal | La llamada comienza con la señal |
+| Apoyo visual y confirmación | Misma carta fotográfica y mismo botón en ambas modalidades | Iconos en el quiosco y carta opcional en el mostrador, con controles diferentes |
+| Orden | Cuatro secuencias de Williams y rotación independiente de los conjuntos de pedidos | Condiciones en orden fijo y rotación de los materiales |
+| Registro | Aciertos, adiciones, tiempo y participación. Audio con consentimiento específico y marcas sincronizadas para el pilotaje | Errores por categoría, tiempos y participación en un CSV local, sin grabación sincronizada |
+
+El protocolo describe el estudio previsto. Los apartados siguientes documentan el fundamento y la versión de demostración que se puede ejecutar hoy.
+
+## Resumen de la demostración
 
 Mantener un pedido en memoria mientras se incorpora un cambio de última hora exige conservar la información que sigue siendo pertinente y sustituir o descartar parte de la instrucción inicial. Una demanda verbal concurrente durante la respuesta podría dificultar la ejecución de esta tarea. El objetivo del estudio es determinar si el coste de atender una llamada simulada varía según el pedido se comunique oralmente en un mostrador o se introduzca mediante imágenes en un quiosco virtual.
 
@@ -29,7 +49,7 @@ La distinción entre escuchar y participar en una conversación es relevante. Sa
 | Efecto medio de la llamada | Se espera un mayor número de errores con llamada en el conjunto de las dos modalidades. |
 | Tiempo de ejecución, contraste secundario | Se prevé una mayor duración de la respuesta con llamada. Se explorará si este incremento varía entre modalidades. |
 
-## Método
+## Método de la demostración
 
 ### Participantes y diseño
 
@@ -63,7 +83,7 @@ En el ensayo A1 se solicitan una hamburguesa vegetal, patatas fritas, agua y una
 
 El archivo CSV conserva el pedido esperado y el realizado, los errores desglosados, las rectificaciones, la condición y el identificador de ensayo. Esta información permite revisar qué respuesta originó cada discrepancia.
 
-## Plan de análisis propuesto
+## Plan de análisis de la versión anterior
 
 Se excluirán los ensayos de práctica. Para cada participante se calculará la media de errores por ensayo en cada condición. El coste de la llamada se estimará restando la media sin llamada de la media con llamada dentro de cada modalidad.
 
@@ -82,7 +102,7 @@ Se propone estimar la interacción mediante un ANOVA de medidas repetidas 2 × 2
 
 ## Acceso al prototipo y reproducibilidad
 
-La versión completa de la demostración se distribuye en [Cafeteria-virtual-prototipo.zip](Cafeteria-virtual-prototipo.zip). Para reproducir la tarea, utilice los archivos contenidos en ese paquete.
+Para reproducir la demostración actual, descargue [la rama principal en ZIP](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/archive/refs/heads/main.zip). El [paquete anterior](Cafeteria-virtual-prototipo.zip) conserva una versión previa de la documentación y del cargador gráfico.
 
 1. Descargue y descomprima el archivo. Abra una terminal en la carpeta que contiene `index.html`, `assets`, `css` y `js`.
 2. Con Python 3 instalado, ejecute `python3 -m http.server 8080 --bind 127.0.0.1`. En macOS también puede ejecutar `bash abrir.command`.
