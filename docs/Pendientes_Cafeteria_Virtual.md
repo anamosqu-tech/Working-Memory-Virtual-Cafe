@@ -23,6 +23,12 @@ La [versión auditada de GitHub](https://github.com/anamosqu-tech/Working-Memory
   - Falta: aciertos por producto, adiciones y marcas temporales sincronizadas (el CSV sigue contando errores por las cuatro categorías antiguas).
 - [ ] Probar una sesión completa con datos ficticios en el equipo previsto. Comparar las 18 filas esperadas con el CSV tras recargar el navegador.
 
+## Decisiones por confirmar antes de seguir programando
+
+- [ ] Auriculares frente al sonido integrado del visor. El procedimiento y la interfaz siguen diciendo «auriculares». Si se cambia, hay que actualizar ambos.
+- [ ] Retención entre el pedido y su actualización: el código usa ahora 2 s, como el protocolo (antes 700 ms). Confirmar el valor tras el pilotaje.
+- [ ] Qué hacer si una pregunta de la llamada dura más que el intervalo común. El programa detiene el ensayo con un aviso. Alternativa: alargar el intervalo o acortar la pregunta.
+
 ## Para el artículo
 
 - [ ] Elegir la alteración del sistema nervioso central que contextualizará la memoria de trabajo en la introducción. La esquizofrenia se consideró como posibilidad. La muestra propuesta es sana y no permite inferencias clínicas.

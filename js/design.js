@@ -123,6 +123,7 @@ export function validateStimuli(stimuli) {
   if (!Array.isArray(stimuli.practica)) errors.push("Faltan pedidos de práctica.");
   if (!stimuli.diseno || !Array.isArray(stimuli.diseno.secuencias_condiciones)) errors.push("Faltan las secuencias de condiciones.");
   if (!(Number(stimuli.diseno?.intervalo_comun_ms) > 0)) errors.push("Falta intervalo_comun_ms.");
+  if (!(Number(stimuli.diseno?.retencion_inicial_ms) > 0)) errors.push("Falta retencion_inicial_ms.");
 
   const ids = new Set();
   for (const item of stimuli.items || []) {

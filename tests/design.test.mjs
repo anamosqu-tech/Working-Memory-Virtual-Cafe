@@ -391,3 +391,11 @@ test("las filas exportadas incluyen la rotación de materiales", () => {
   assert.equal(row.rotacion_materiales, 3);
   assert.equal(row.bloque, "C");
 });
+
+test("la retención entre el pedido y su actualización sigue el protocolo (2 s provisionales)", () => {
+  assert.equal(STIMULI.diseno.retencion_inicial_ms, 2000);
+  assert.equal(STIMULI.diseno.retencion_inicial_provisional, true);
+  const broken = structuredClone(STIMULI);
+  delete broken.diseno.retencion_inicial_ms;
+  assert.ok(validateStimuli(broken).some((e) => /retencion_inicial_ms/.test(e)));
+});

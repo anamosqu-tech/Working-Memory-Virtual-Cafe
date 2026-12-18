@@ -684,7 +684,8 @@ globalThis.ESTIMULOS_FALLBACK = {
     "ensayos_por_condicion": 4,
     "intervalo_comun_ms": 2000,
     "intervalo_comun_provisional": true,
-    "pausa_entre_audios_ms": 700
+    "retencion_inicial_ms": 2000,
+    "retencion_inicial_provisional": true
   },
   "llamada": {
     "descripcion": "Conversación telefónica provisional generada con voz local. En el modo dirigido, una confederada puede activar cada frase en directo con las teclas 1-7.",

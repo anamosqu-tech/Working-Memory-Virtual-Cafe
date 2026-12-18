@@ -23,7 +23,6 @@ const DEFAULT_CONFIG = {
   modoLlamada: "auto",
   volumenPedido: 1,
   volumenLlamada: 0.85,
-  pausaEntreAudiosMs: 700,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -435,7 +434,7 @@ function showIntro(state) {
     ? `<div class="note"><strong>Práctica ${trial.ensayo_id}.</strong> Este ensayo no forma parte de los 16 experimentales. Los datos se guardan con <span class="mono">es_practica = sí</span>. ${isKiosk ? "Aquí puedes aprender a usar las imágenes y el resumen." : "Aquí puedes aprender el ritmo del mostrador y la repetición del camarero."}</div>`
     : "";
   const callNote = call
-    ? `<div class="info-card"><strong>Llamada</strong><p>Mientras pides, una compañera conversa por los auriculares. ${trial.audio_pregunta ? "La pregunta de la llamada termina justo cuando suena la señal; después, haz el pedido y contesta si quieres." : "La llamada empieza con la señal."} La llamada no forma parte del pedido. El experimentador codificará después si participaste: sí, no o sin oportunidad.</p></div>`
+    ? `<div class="info-card"><strong>Llamada</strong><p>Mientras pides, una compañera conversa por los auriculares. ${trial.audio_pregunta ? "La pregunta de la llamada termina justo cuando suena la señal. Si recibes una llamada, contesta y haz el pedido como lo harías normalmente." : "La llamada empieza con la señal."} La llamada no forma parte del pedido. El experimentador codificará después si participaste: sí, no o sin oportunidad.</p></div>`
     : `<div class="info-card"><strong>Sin llamada</strong><p>No hay conversación telefónica. El intervalo previo a la señal es el mismo que en la condición con llamada.</p></div>`;
   const interfaceNote = isKiosk
     ? `<div class="info-card"><strong>Quiosco</strong><p>Después de la señal, elige cuatro elementos con imágenes sin etiquetas. Ninguna opción está premarcada. Puedes omitir cualquiera y confirmar sin avisos. El resumen aparece al final y permite rectificar antes de confirmar.</p></div>`
@@ -488,7 +487,7 @@ async function playInitialAudio(token) {
   if (token !== audioToken) return;
   engine.initialEnded();
   scene.setPhase(PHASES.CHANGE, engine.getState());
-  await sleep(config.pausaEntreAudiosMs);
+  await sleep(Number(stimuli.diseno.retencion_inicial_ms) || 2000);
   if (token !== audioToken) return;
   playChangeAudio(token);
 }
@@ -546,31 +545,57 @@ function showAudioError(step, error) {
   });
 }
 
-async function startCallQuestion(token, ms, src) {
-  // La pregunta empieza con la antelación necesaria para terminar en la señal.
-  let offset;
+/**
+ * Comprueba antes de la cuenta atrás que la pregunta cabe en el intervalo.
+ * Si no cabe o no se puede leer, el ensayo se detiene: no se continúa sin llamada.
+ */
+async function prepareCallQuestion(token, ms, src) {
   try {
     const duration = await audio.duration(src);
-    offset = callStartOffsetMs(ms, duration * 1000);
+    return callStartOffsetMs(ms, duration * 1000);
   } catch (error) {
-    if (token !== audioToken) return;
-    toast(`No se pudo programar la pregunta de la llamada: ${error.message}`, 6000);
-    return;
+    if (token === audioToken) showCallQuestionError(error);
+    return null;
   }
+}
+
+async function playCallQuestion(token, offset, src) {
   await sleep(offset);
   if (token !== audioToken || engine?.phase !== PHASES.PRE_SIGNAL) return;
   try {
     await audio.playOverlay(src, { volume: config.volumenLlamada });
   } catch (error) {
-    if (error?.name !== "AbortError") toast(`Error en la pregunta de la llamada: ${error.message}`, 6000);
+    if (error?.name === "AbortError" || token !== audioToken) return;
+    audioToken += 1; // cancela la cuenta atrás: el ensayo no sigue sin la pregunta
+    showCallQuestionError(error);
   }
 }
 
-function startPreSignal(token) {
+function showCallQuestionError(error) {
+  setModal(`
+    <div class="eyebrow">Problema con la llamada</div>
+    <h2 id="modalTitle">La pregunta de la llamada no se puede presentar</h2>
+    <p class="lead">El ensayo se ha detenido para no continuar sin la interferencia prevista. Revisa el archivo de la pregunta y su duración frente al intervalo común.</p>
+    <p class="tiny error">${escapeHtml(error?.message || "Error desconocido")}</p>
+    <div class="actions">
+      <button id="btnRetryCall" class="primary" type="button">Reintentar</button>
+    </div>
+  `, { kind: "audio-error", focus: "#btnRetryCall" });
+  $("#btnRetryCall").addEventListener("click", () => {
+    if (engine?.phase === PHASES.PRE_SIGNAL) startPreSignal(audioToken);
+  });
+}
+
+async function startPreSignal(token) {
   const ms = Number(stimuli.diseno.intervalo_comun_ms) || 2000;
-  const started = performance.now();
   const questionSrc = engine.getState().trial.audio_pregunta;
-  if (engine.current.condicion.llamada && questionSrc) startCallQuestion(token, ms, questionSrc);
+  let offset = null;
+  if (engine.current.condicion.llamada && questionSrc) {
+    offset = await prepareCallQuestion(token, ms, questionSrc);
+    if (offset === null || token !== audioToken || engine?.phase !== PHASES.PRE_SIGNAL) return;
+  }
+  const started = performance.now();
+  if (offset !== null) playCallQuestion(token, offset, questionSrc);
   setModal(`
     <div class="signal-stage">
       <div class="signal-ring"><span id="countdown">${Math.ceil(ms / 1000)}</span></div>
