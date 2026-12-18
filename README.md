@@ -1,21 +1,32 @@
 # Interferencia verbal y memoria de trabajo en una cafetería virtual
 
-**Efecto de una llamada simulada sobre la precisión de un pedido actualizado según la modalidad de respuesta**
-
-Ana Mosquero · Máster en Neurociencia · Universidad Complutense de Madrid  
+[Ana Mosqueira Ascaso](https://github.com/anamosqu-tech) · Máster en Neurociencia · Universidad Complutense de Madrid  
 Procedimientos Experimentales · Curso 2026–2027
 
-**Propuesta de investigación y prototipo experimental en fase de desarrollo.** El proyecto se encuentra en fase previa al pilotaje. No se presentan datos de participantes.
+**¿Cuánto afecta una llamada a la precisión de un pedido cuando se hace en voz alta o mediante una pantalla táctil?**
 
-## Protocolo para pilotaje · 17 de diciembre de 2026
+En esta cafetería virtual, el participante escucha un pedido de cuatro productos. Antes de pedir, recibe un cambio de última hora. Debe recordar los tres productos que se mantienen e incorporar el nuevo. En unos ensayos comunica el pedido al camarero y en otros selecciona fotografías en un quiosco.
 
-[Leer el procedimiento y el anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Descargar el Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Consultar tareas pendientes](docs/Pendientes_Cafeteria_Virtual.md)
+[Consultar el protocolo y el anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Descargar el protocolo en Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Probar la demostración](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/)
 
-¿Atender una llamada reduce más la precisión del pedido cuando se habla con el camarero que cuando se seleccionan fotografías en un quiosco?
+## Diseño del estudio
 
-Se prevé un diseño intrasujeto 2 × 2 con 64 participantes, dos prácticas y 16 ensayos experimentales por persona. Cada participante realizará cuatro pedidos en cada combinación de modalidad y llamada. La medida principal será el número de productos correctos al confirmar. El tiempo de ejecución será secundario.
+La hipótesis principal es que atender una llamada reducirá más los aciertos en el mostrador que en el quiosco. Para evaluarla, se comparará la pérdida de aciertos entre los ensayos sin llamada y con llamada en cada modalidad de respuesta.
 
-**La [demostración publicada](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/) corresponde a una versión anterior.** Utilícese solo para familiarización con datos ficticios. Falta validar el guardado y la recuperación de los registros.
+| Diseño intrasujeto 2 × 2 | Sin llamada | Con llamada |
+| --- | --- | --- |
+| Mostrador · respuesta oral | 4 ensayos | 4 ensayos |
+| Quiosco · selección táctil | 4 ensayos | 4 ensayos |
+
+Se prevé que 64 estudiantes universitarios realicen dos ensayos de práctica y 16 experimentales. La medida principal será el número de productos correctos al confirmar el pedido actualizado (0–4). Se registrarán por separado las adiciones y el tiempo de ejecución.
+
+Un mayor coste de la llamada en el mostrador sería compatible con una mayor interferencia verbal. La interpretación también debe considerar la coordinación de los turnos de habla y las diferencias entre nombrar un producto y seleccionar su fotografía.
+
+## Estado del proyecto
+
+El estudio está en fase previa al pilotaje. Este repositorio contiene el protocolo y un prototipo en A-Frame y WebXR. No se presentan datos de participantes.
+
+**La demostración corresponde a una versión anterior.** Utilícese solo con datos ficticios. Falta validar el guardado y la recuperación de los registros.
 
 | Aspecto | Protocolo para pilotaje | Demostración actual |
 |---|---|---|
