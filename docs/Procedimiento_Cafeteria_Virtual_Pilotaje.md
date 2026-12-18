@@ -1,6 +1,6 @@
 # Cafetería virtual · Procedimiento experimental para pilotaje
 
-**17 de diciembre de 2026 · Máster en Neurociencia, UCM · Procedimientos Experimentales**
+**18 de diciembre de 2026 · Máster en Neurociencia, UCM · Procedimientos Experimentales**
 
 [Documento Word](Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Tareas pendientes](Pendientes_Cafeteria_Virtual.md)
 
@@ -8,7 +8,7 @@
 
 Partiendo del modelo de memoria de trabajo de Baddeley (2012), se examinará si atender una llamada telefónica afecta a la precisión de un pedido de forma distinta según se comunique oralmente o se realice mediante selección táctil. Se prevé una mayor disminución de los aciertos en la modalidad oral. El habla concurrente puede interferir en el repaso articulatorio de la información verbal (Baddeley et al., 1984), aunque conversar no equivale a la supresión articulatoria clásica.
 
-La modalidad de ejecución puede influir en el recuerdo de instrucciones, como observaron Jaroslawska et al. (2016) en niños sin una tarea concurrente. Uittenhove et al. (2019) encontraron que la interferencia dependía del procedimiento de recuperación. Por ello, se igualará el acceso a la carta visual en ambas modalidades.
+La modalidad de ejecución puede influir en el recuerdo de instrucciones, como observaron Jarosławska et al. (2016) en niños sin una tarea concurrente. Uittenhove et al. (2019) encontraron que la interferencia dependía del procedimiento de recuperación. Por ello, se igualará el acceso a la carta visual en ambas modalidades.
 
 ### 2.2.1. Diseño y familiarización
 
@@ -21,15 +21,15 @@ Se prevé la participación de 64 estudiantes universitarios. Cada participante 
 
 Los ensayos se agruparán en cuatro bloques de cuatro, uno por condición. Se contrabalanceará el orden de las condiciones mediante cuatro secuencias de Williams. Los conjuntos de pedidos rotarán entre condiciones con independencia del orden de presentación (anexo A).
 
-Cada participante practicará una vez en el mostrador y otra en el quiosco. Una de las dos prácticas incluirá una llamada. Se equilibrarán entre participantes el orden de las modalidades y la modalidad en la que se recibe la llamada. Las prácticas se excluirán del análisis principal.
+Se explicará que el nuevo producto reemplaza al de su misma categoría. Cada participante practicará una vez en el mostrador y otra en el quiosco. Una de las dos prácticas incluirá una llamada. Se equilibrarán entre participantes el orden de las modalidades y la modalidad en la que se recibe la llamada. Las prácticas se excluirán del análisis principal.
 
 ### 2.2.2. Codificación y actualización del pedido
 
-Una misma hablante grabará los pedidos con prosodia y velocidad conversacionales. Se medirá la duración de cada grabación y se controlarán la intensidad y la inteligibilidad. Los participantes utilizarán auriculares en todas las condiciones. Se mantendrán equivalentes el ruido ambiental y la actividad visual de fondo.
+Una misma hablante grabará los pedidos con prosodia y velocidad conversacionales. Se medirá la duración de cada grabación y se controlarán la intensidad y la inteligibilidad. El sonido se reproducirá mediante el sistema integrado del visor de realidad virtual en todas las condiciones. Se mantendrán equivalentes el ruido ambiental y la actividad visual de fondo.
 
-Cada pedido incluirá cuatro productos de cuatro categorías distintas, elegidas entre plato principal, acompañamiento, refresco, bebida caliente, bollería y fruta. Los estímulos se basarán en la oferta habitual de una cafetería universitaria. Se rotarán las categorías y la posición del producto que deba sustituirse.
+Cada pedido incluirá cuatro productos de cuatro categorías distintas, elegidas entre plato principal, acompañamiento, refresco, bebida caliente, bollería y fruta. La carta incluirá tres productos por categoría y empleará denominaciones comerciales para los refrescos. Los estímulos se basarán en la oferta habitual de una cafetería universitaria. Se rotarán las categorías y la posición del producto que deba sustituirse.
 
-Desde el final del último producto se dejará un intervalo de retención provisional de 2 s. A continuación se presentará una instrucción auditiva que sustituirá un solo producto y mantendrá los otros tres. La carga final será siempre de cuatro productos.
+Desde el final del último producto se dejará un intervalo de retención provisional de 2 s. A continuación se presentará una instrucción auditiva que sustituirá un solo producto por otro de su misma categoría y mantendrá los otros tres. La carga final será siempre de cuatro productos.
 
 ### 2.2.3. Ejecución y confirmación
 
@@ -45,7 +45,7 @@ Se fijará un intervalo común entre el final de la actualización y la señal. 
 
 Se prepararán ocho preguntas de duración y complejidad semejantes, una por ensayo con llamada. Se rotarán entre modalidades. No se exigirá justificar la respuesta ni se puntuará su calidad comunicativa.
 
-> «Espera a la señal para empezar a pedir. Si recibes una llamada, contesta y haz el pedido como lo harías normalmente. Cuando hayas terminado el pedido, pulsa el botón de confirmación.»
+> «Espera a la señal para empezar a pedir. Si recibes una llamada, contesta a partir de la señal y haz el pedido como lo harías normalmente. Cuando hayas terminado el pedido, pulsa el botón de confirmación.»
 
 ### 2.2.5. Registro de las respuestas
 
@@ -57,7 +57,7 @@ Con el consentimiento específico de cada participante, se grabarán la conversa
 
 ### Alcance de la interpretación
 
-Un mayor coste de la llamada en el mostrador sería compatible con la competencia por recursos verbales. También podría explicarse por limitaciones centrales en la selección de respuestas concurrentes (Pashler, 1990) o por diferencias en la demanda de recuperación entre emitir el pedido de memoria y seleccionarlo con apoyo visual, aunque ambas modalidades dispongan de la misma carta (véase la diferencia entre recuerdo y reconocimiento en Uittenhove et al., 2019). El diseño no permite separar la interferencia sobre el mantenimiento del pedido del conflicto por utilizar la voz para ambas tareas, ni aislar la contribución relativa de estos mecanismos. La misma carta reduce las diferencias de apoyo visual, aunque seleccionar una foto y nombrar el producto siguen siendo operaciones distintas.
+Un mayor coste de la llamada en el mostrador sería compatible con la competencia por recursos verbales. También podría explicarse por limitaciones centrales en la selección de respuestas concurrentes (Pashler, 1990) o por diferencias en la demanda de recuperación entre formular el pedido oralmente y seleccionarlo con apoyo visual, aunque ambas modalidades dispongan de la misma carta (véase la diferencia entre recuerdo y reconocimiento en Uittenhove et al., 2019). El diseño no permite separar la interferencia sobre el mantenimiento del pedido del conflicto por utilizar la voz para ambas tareas, ni aislar la contribución relativa de estos mecanismos. La misma carta reduce las diferencias de apoyo visual, aunque seleccionar una foto y nombrar el producto siguen siendo operaciones distintas.
 
 ## Anexo A. Comprobaciones del pilotaje
 
@@ -67,7 +67,7 @@ Un mayor coste de la llamada en el mostrador sería compatible con la competenci
 |---|---|
 | Pedido inicial | «Un pincho de tortilla, patatas fritas, una Coca-Cola y un cruasán». Locución natural. |
 | Retención inicial | 2 s provisionales desde el final del pedido. |
-| Actualización | «Cambia el refresco por un Aquarius». El final de esta frase marca el inicio del intervalo común. |
+| Actualización | «Mejor ponme un Aquarius». El final de esta frase marca el inicio del intervalo común. |
 | Intervalo común | Con llamada, «¿Cómo organizarías el trabajo para llegar al viernes?». Sin llamada, solo ambiente. Misma duración total. |
 | Señal y ejecución | El pitido comienza al terminar la pregunta. Arranca el cronómetro. El participante pide y atiende la llamada. |
 | Confirmación | Pulsación del mismo botón virtual en ambas modalidades. Fin del cronómetro. |
@@ -86,4 +86,5 @@ Antes del piloto se fijará el mínimo aceptable por modalidad y la regla para r
 
 Las secuencias ABDC, BCAD, CDBA y DACB se asignarán a 16 personas cada una. Dentro de cada secuencia se repartirán cuatro rotaciones de los conjuntos de pedidos, con cuatro personas por rotación. Las letras representan las condiciones de la tabla inicial.
 
-Fuentes citadas. Baddeley, Lewis y Vallar (1984), Exploring the articulatory loop, doi.org/10.1080/14640748408402157. Baddeley (2012), doi.org/10.1146/annurev-psych-120710-100422. Jaroslawska et al. (2016), doi.org/10.3758/s13421-016-0636-5. Pashler (1990), J Exp Psychol Hum Percept Perform, 16(4), 826-842, PMID 2148595. Uittenhove et al. (2019), doi.org/10.1037/xge0000566. Williams (1949), doi.org/10.1071/CH9490149.
+Fuentes citadas. Baddeley, Lewis y Vallar (1984), Exploring the articulatory loop, doi.org/10.1080/14640748408402157. Baddeley (2012), doi.org/10.1146/annurev-psych-120710-100422. Jarosławska et al. (2016), doi.org/10.3758/s13421-016-0636-5. Pashler (1990), J Exp Psychol Hum Percept Perform, 16(4), 826-842, doi.org/10.1037/0096-1523.16.4.826. Uittenhove et al. (2019), doi.org/10.1037/xge0000566. Williams (1949), doi.org/10.1071/CH9490149.
+
