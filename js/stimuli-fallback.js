@@ -674,34 +674,16 @@ globalThis.ESTIMULOS_FALLBACK = {
         "etiqueta": "Quiosco · con llamada"
       }
     ],
-    "williams": [
-      [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      [
-        "B",
-        "A",
-        "D",
-        "C"
-      ],
-      [
-        "C",
-        "D",
-        "A",
-        "B"
-      ],
-      [
-        "D",
-        "C",
-        "B",
-        "A"
-      ]
+    "secuencias_condiciones": [
+      "ABDC",
+      "BCAD",
+      "CDBA",
+      "DACB"
     ],
+    "rotaciones_materiales": 4,
     "ensayos_por_condicion": 4,
-    "intervalo_pre_senal_ms": 2000,
+    "intervalo_comun_ms": 2000,
+    "intervalo_comun_provisional": true,
     "pausa_entre_audios_ms": 700
   },
   "llamada": {

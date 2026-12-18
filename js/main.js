@@ -2,6 +2,8 @@ import {
   CATEGORIES,
   CATEGORY_LABELS,
   anonymousId,
+  assignmentForParticipant,
+  callStartOffsetMs,
   itemIndex,
   normalizeSelection,
   summarizeRows,
@@ -137,7 +139,7 @@ function syncHud(state = engine?.getState()) {
   $("#trialBadge").textContent = state.trial
     ? `${state.trial.ensayo_id} · ${state.trial.es_practica ? "práctica" : `bloque ${state.trial.bloque}`} · ensayo ${state.trialNumber}/${state.total}`
     : "—";
-  $("#williamsBadge").textContent = `Williams ${state.williamsOrder || "—"} · ${state.participantId || ""}`;
+  $("#williamsBadge").textContent = `Orden ${state.williamsOrder || "—"} · Rotación ${state.rotation || "—"} · ${state.participantId || ""}`;
   $("#savedCount").textContent = `${store.count()} ${store.count() === 1 ? "ensayo guardado" : "ensayos guardados"}`;
   updateTimers(state);
   const running = state.phase === PHASES.RUNNING || state.phase === PHASES.SUMMARY;
@@ -211,7 +213,7 @@ function hintText(state) {
   if (state.phase === PHASES.CODING) return "Panel del experimentador: no se muestra el pedido esperado.";
   if (state.phase === PHASES.PARTICIPATION) return "Valores: sí, no, sin oportunidad. «No procede» solo para condiciones sin llamada.";
   if (trial.es_practica) return "Los ensayos de práctica se guardan con es_practica = sí y no cuentan como experimentales.";
-  return `Orden de Williams ${state.williamsOrder} · ${trial.condicion.interfaz} · ${trial.condicion.llamada ? "con llamada" : "sin llamada"}.`;
+  return `Orden ${state.williamsOrder} · rotación ${state.rotation} · ${trial.condicion.interfaz} · ${trial.condicion.llamada ? "con llamada" : "sin llamada"}.`;
 }
 
 function syncScene(state = engine?.getState()) {
@@ -280,7 +282,10 @@ function handleEngineEvent(event) {
       showFinished(event.state);
       break;
     case "storage_error":
-      toast(`No se pudo guardar el ensayo: ${event.error}`, 5000);
+      stopCall();
+      stopTimerLoop();
+      closeWaiterPanel();
+      showSaveError(event.state, event.error);
       break;
     default:
       break;
@@ -307,15 +312,27 @@ function showStart() {
       <label>ID anónimo
         <input id="participantId" value="${escapeHtml(anonymousId())}" autocomplete="off" spellcheck="false" maxlength="24">
       </label>
-      <label>Orden de Williams
+      <label>Nº de participante (1-64)
+        <input id="participantNumber" type="number" min="1" step="1" value="${saved ? "" : 1}" placeholder="1">
+      </label>
+      <label>Orden de condiciones (Williams)
         <select id="williamsOrder">
-          <option value="1">1 · A B C D</option>
-          <option value="2">2 · B A D C</option>
-          <option value="3">3 · C D A B</option>
-          <option value="4">4 · D C B A</option>
+          <option value="1">1 · A B D C</option>
+          <option value="2">2 · B C A D</option>
+          <option value="3">3 · C D B A</option>
+          <option value="4">4 · D A C B</option>
+        </select>
+      </label>
+      <label>Rotación de materiales
+        <select id="rotation">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
         </select>
       </label>
     </div>
+    <div class="note tiny" id="assignmentNote">Al indicar el número de participante se rellenan orden, rotación y práctica. Puedes cambiarlos a mano.</div>
     <details style="margin-top:10px">
       <summary class="tiny muted" style="cursor:pointer">Opciones de demostración</summary>
       <div class="toggle-row">
@@ -347,17 +364,41 @@ function showStart() {
   $("#btnStartSession").addEventListener("click", async () => {
     const participantId = $("#participantId").value.trim() || anonymousId();
     const williamsOrder = Number($("#williamsOrder").value);
+    const rotation = Number($("#rotation").value);
+    const assigned = currentAssignment();
     config.mostrarCartaMostrador = $("#cfgMenu").checked;
     config.camareroVirtual = $("#cfgWaiter").checked;
     config.modoLlamada = $("#cfgCall").value;
     saveConfig();
     await audio.unlock();
-    startSession({ participantId, williamsOrder });
+    startSession({
+      participantId,
+      williamsOrder,
+      rotation,
+      practiceFirst: assigned?.practiceFirst ?? null,
+      practiceCall: assigned?.practiceCall ?? null,
+    });
   });
+  const applyAssignment = () => {
+    const assigned = currentAssignment();
+    if (!assigned) return;
+    $("#williamsOrder").value = String(assigned.williamsOrder);
+    $("#rotation").value = String(assigned.rotation);
+    $("#assignmentNote").textContent = `Asignación: orden ${assigned.williamsOrder}, rotación ${assigned.rotation}. Práctica: primero ${assigned.practiceFirst}, llamada en ${assigned.practiceCall}.`;
+  };
+  $("#participantNumber").addEventListener("input", applyAssignment);
+  applyAssignment();
   $("#btnStartCsv")?.addEventListener("click", downloadCsv);
 }
 
-function startSession({ participantId, williamsOrder }) {
+function currentAssignment() {
+  const raw = $("#participantNumber")?.value;
+  const number = Number(raw);
+  if (!raw || !Number.isInteger(number) || number < 1) return null;
+  return assignmentForParticipant(number - 1);
+}
+
+function startSession({ participantId, williamsOrder, rotation = 1, practiceFirst = null, practiceCall = null }) {
   stopTimerLoop();
   stopCall();
   closeModal();
@@ -365,12 +406,18 @@ function startSession({ participantId, williamsOrder }) {
   store.saveMeta({
     participantId,
     williamsOrder,
+    rotation,
+    practiceFirst,
+    practiceCall,
     startedAt: sessionStartedAt,
     config: { ...config },
   });
   engine = new SessionEngine({
     stimuli,
     williamsOrder,
+    rotation,
+    practiceFirst,
+    practiceCall,
     participantId,
     onEvent: handleEngineEvent,
     onTrialComplete: (row) => store.append(row),
@@ -388,7 +435,7 @@ function showIntro(state) {
     ? `<div class="note"><strong>Práctica ${trial.ensayo_id}.</strong> Este ensayo no forma parte de los 16 experimentales. Los datos se guardan con <span class="mono">es_practica = sí</span>. ${isKiosk ? "Aquí puedes aprender a usar las imágenes y el resumen." : "Aquí puedes aprender el ritmo del mostrador y la repetición del camarero."}</div>`
     : "";
   const callNote = call
-    ? `<div class="info-card"><strong>Llamada</strong><p>Mientras pides, una compañera conversa por los auriculares. La llamada empieza con la señal y no forma parte del pedido. El experimentador codificará después si participaste: sí, no o sin oportunidad.</p></div>`
+    ? `<div class="info-card"><strong>Llamada</strong><p>Mientras pides, una compañera conversa por los auriculares. ${trial.audio_pregunta ? "La pregunta de la llamada termina justo cuando suena la señal; después, haz el pedido y contesta si quieres." : "La llamada empieza con la señal."} La llamada no forma parte del pedido. El experimentador codificará después si participaste: sí, no o sin oportunidad.</p></div>`
     : `<div class="info-card"><strong>Sin llamada</strong><p>No hay conversación telefónica. El intervalo previo a la señal es el mismo que en la condición con llamada.</p></div>`;
   const interfaceNote = isKiosk
     ? `<div class="info-card"><strong>Quiosco</strong><p>Después de la señal, elige cuatro elementos con imágenes sin etiquetas. Ninguna opción está premarcada. Puedes omitir cualquiera y confirmar sin avisos. El resumen aparece al final y permite rectificar antes de confirmar.</p></div>`
@@ -409,7 +456,7 @@ function showIntro(state) {
     <div class="actions">
       <button id="btnBeginTrial" class="primary" type="button">Comenzar ensayo</button>
       <span class="spacer"></span>
-      <span class="tiny muted">${isPractice ? "Práctica" : `Bloque ${trial.bloque}`} · orden Williams ${state.williamsOrder} · ${trial.ensayo_id}</span>
+      <span class="tiny muted">${isPractice ? "Práctica" : `Bloque ${trial.bloque}`} · orden ${state.williamsOrder} · rotación ${state.rotation} · ${trial.ensayo_id}</span>
     </div>
   `, { kind: "intro", focus: "#btnBeginTrial" });
   $("#btnBeginTrial").addEventListener("click", beginTrialAudio);
@@ -499,15 +546,37 @@ function showAudioError(step, error) {
   });
 }
 
+async function startCallQuestion(token, ms, src) {
+  // La pregunta empieza con la antelación necesaria para terminar en la señal.
+  let offset;
+  try {
+    const duration = await audio.duration(src);
+    offset = callStartOffsetMs(ms, duration * 1000);
+  } catch (error) {
+    if (token !== audioToken) return;
+    toast(`No se pudo programar la pregunta de la llamada: ${error.message}`, 6000);
+    return;
+  }
+  await sleep(offset);
+  if (token !== audioToken || engine?.phase !== PHASES.PRE_SIGNAL) return;
+  try {
+    await audio.playOverlay(src, { volume: config.volumenLlamada });
+  } catch (error) {
+    if (error?.name !== "AbortError") toast(`Error en la pregunta de la llamada: ${error.message}`, 6000);
+  }
+}
+
 function startPreSignal(token) {
-  const ms = Number(stimuli.diseno.intervalo_pre_senal_ms) || 2000;
+  const ms = Number(stimuli.diseno.intervalo_comun_ms) || 2000;
   const started = performance.now();
+  const questionSrc = engine.getState().trial.audio_pregunta;
+  if (engine.current.condicion.llamada && questionSrc) startCallQuestion(token, ms, questionSrc);
   setModal(`
     <div class="signal-stage">
       <div class="signal-ring"><span id="countdown">${Math.ceil(ms / 1000)}</span></div>
       <div class="eyebrow" style="margin-top:24px">Señal</div>
       <h2 id="modalTitle">Prepárate</h2>
-      <p class="lead">El cronómetro empezará con la señal. En las dos condiciones el intervalo previo es el mismo: ${(ms / 1000).toFixed(1)} s.</p>
+      <p class="lead">El cronómetro empezará con la señal. En todas las condiciones el intervalo previo es el mismo: ${(ms / 1000).toFixed(1)} s.</p>
     </div>
   `, { kind: "pre-signal" });
   const tick = () => {
@@ -529,7 +598,7 @@ function onSignal(state) {
   scene.setPhase(PHASES.RUNNING, state);
   syncHud(state);
   startTimerLoop();
-  if (state.trial.condicion.llamada) startCall();
+  if (state.trial.condicion.llamada && !state.trial.audio_pregunta) startCall();
   if (state.trial.condicion.interfaz === "mostrador") {
     if (config.camareroVirtual) showWaiterPanel();
     else toast("Pide en voz alta. Pulsa ESPACIO al confirmar.", 3500);
@@ -839,6 +908,26 @@ function showFeedback(state, row) {
   });
 }
 
+function showSaveError(state, message) {
+  setModal(`
+    <div class="eyebrow">Error de guardado · ${escapeHtml(state.lastRow?.ensayo_id || "")}</div>
+    <h2 id="modalTitle">El ensayo NO se ha guardado</h2>
+    <p class="lead">El navegador no ha podido guardar este ensayo en el almacenamiento local. No continúes hasta resolverlo: los datos de esta sesión siguen en memoria y puedes descargarlos.</p>
+    <p class="tiny error">${escapeHtml(message || "Error desconocido")}</p>
+    <div class="actions">
+      <button id="btnRetrySave" class="primary" type="button">Reintentar guardado</button>
+      <button id="btnSessionCsv" class="secondary" type="button">Descargar filas de esta sesión</button>
+    </div>
+  `, { kind: "save-error", focus: "#btnRetrySave" });
+  $("#btnRetrySave").addEventListener("click", () => {
+    if (engine?.phase === PHASES.SAVE_ERROR) engine.retrySave();
+  });
+  $("#btnSessionCsv").addEventListener("click", () => {
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    downloadText(`cafeteria_sesion_${state.participantId}_${stamp}.csv`, toCsv(engine.rows));
+  });
+}
+
 function showFinished(state) {
   const rows = engine?.rows || [];
   const summary = summarizeRows(rows);
@@ -1027,9 +1116,9 @@ function exposeDebugApi() {
     get config() { return { ...config }; },
     get state() { return engine?.getState() || null; },
     get rows() { return store.loadRows(); },
-    start({ participantId = "P-DEBUG", williamsOrder = 1 } = {}) {
+    start({ participantId = "P-DEBUG", williamsOrder = 1, rotation = 1, practiceFirst = null, practiceCall = null } = {}) {
       if (engine) throw new Error("Ya hay una sesión activa.");
-      startSession({ participantId, williamsOrder });
+      startSession({ participantId, williamsOrder, rotation, practiceFirst, practiceCall });
       return engine.getState();
     },
     jump(ensayoId, condicionId = null) {
@@ -1090,7 +1179,7 @@ async function boot() {
     }
     const balance = williamsBalance(stimuli);
     if (!balance.ok) {
-      throw new Error(`Diseño Williams inválido:\n${balance.issues.join("\n")}`);
+      throw new Error(`Secuencias de condiciones inválidas:\n${balance.issues.join("\n")}`);
     }
     store = new RowStore();
     audio = new AudioPlayer();

@@ -15,8 +15,12 @@
 La [versión auditada de GitHub](https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe/tree/3a8ff28c899fefb620fd8a0c4438c9cd9d68886c) utiliza otra cronología, incluye eliminaciones y mantiene fijo el orden de las condiciones. Esta observación describe la instantánea del 17 de diciembre, no una revisión posterior.
 
 - [ ] Implementar la cronología revisada, la carta fotográfica equivalente, el botón común y una práctica con llamada.
-- [ ] Separar el orden de las cuatro condiciones de las cuatro rotaciones de materiales. Verificar las 16 combinaciones de asignación, con cuatro participantes por combinación.
-- [ ] Comprobar que se exportan los aciertos y adiciones, la participación telefónica y las marcas temporales. Revisar el reinicio del panel del camarero y eliminar la falsa confirmación cuando falla el guardado.
+  - Hecho en la rama `cronologia-y-asignacion`: intervalo común configurable (`intervalo_comun_ms`, 2000 ms provisional), programación de la pregunta para que termine en la señal (`audio_pregunta` por pedido, opcional) y práctica con llamada en una de las dos modalidades.
+  - Falta: grabar las ocho preguntas más la de práctica y añadir su ruta en `estimulos.json`. Sin `audio_pregunta` la llamada sigue empezando con la señal. Falta también la carta fotográfica en el mostrador y el botón de confirmación común dentro de la escena (hoy el mostrador se confirma con ESPACIO o el panel del experimentador y el quiosco pasa por un resumen).
+- [x] Separar el orden de las cuatro condiciones de las cuatro rotaciones de materiales. Verificar las 16 combinaciones de asignación, con cuatro participantes por combinación. (Rama `cronologia-y-asignacion`, con pruebas automáticas; el CSV incluye `rotacion_materiales`.)
+- [ ] Comprobar que se exportan los aciertos y adiciones, la participación telefónica y las marcas temporales. Revisar el reinicio del panel del camarero.
+  - Hecho: si falla el guardado el ensayo ya no se muestra como guardado. Aparece un aviso con reintento y descarga de las filas de la sesión.
+  - Falta: aciertos por producto, adiciones y marcas temporales sincronizadas (el CSV sigue contando errores por las cuatro categorías antiguas).
 - [ ] Probar una sesión completa con datos ficticios en el equipo previsto. Comparar las 18 filas esperadas con el CSV tras recargar el navegador.
 
 ## Para el artículo

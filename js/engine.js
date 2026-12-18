@@ -19,6 +19,7 @@ export const PHASES = {
   SUMMARY: "summary",
   CODING: "coding",
   PARTICIPATION: "participation",
+  SAVE_ERROR: "save_error",
   FEEDBACK: "feedback",
   FINISHED: "finished",
 };
@@ -28,14 +29,20 @@ export const PHASES = {
  * la interfaz llama a los métodos cuando termina cadaaudio/intervalo.
  */
 export class SessionEngine {
-  constructor({ stimuli, williamsOrder, participantId, now = () => performance.now(), onEvent = () => {}, onTrialComplete = () => {} }) {
+  constructor({ stimuli, williamsOrder, rotation = 1, practiceFirst = null, practiceCall = null, participantId, now = () => performance.now(), onEvent = () => {}, onTrialComplete = () => {} }) {
     this.stimuli = stimuli;
     this.williamsOrder = Number(williamsOrder);
+    this.rotation = Number(rotation);
     this.participantId = participantId;
     this.now = now;
     this.onEvent = onEvent;
     this.onTrialComplete = onTrialComplete;
-    this.schedule = buildSchedule(stimuli, this.williamsOrder, { includePractice: true });
+    this.schedule = buildSchedule(stimuli, this.williamsOrder, {
+      rotation: this.rotation,
+      includePractice: true,
+      practiceFirst,
+      practiceCall,
+    });
     this.index = -1;
     this.phase = PHASES.IDLE;
     this.current = null;
@@ -48,6 +55,7 @@ export class SessionEngine {
     this.lastRow = null;
     this.rows = [];
     this.callPlayed = false;
+    this.saveError = null;
   }
 
   emit(type, detail = {}) {
@@ -198,6 +206,7 @@ export class SessionEngine {
     const row = {
       id_anonimo: this.participantId,
       orden_williams: trial.orden_williams,
+      rotacion_materiales: trial.rotacion_materiales,
       bloque: trial.bloque,
       ensayo_id: trial.ensayo_id,
       ensayo_condicion: trial.ensayo_condicion,
@@ -226,13 +235,31 @@ export class SessionEngine {
     };
     this.rows.push(row);
     this.lastRow = row;
-    this.phase = PHASES.FEEDBACK;
+    this.trySave(row);
+  }
+
+  /**
+   * Solo pasa a FEEDBACK (y emite "saved") si el guardado ha funcionado.
+   * Si falla, el ensayo queda en this.rows y la sesión espera en SAVE_ERROR.
+   */
+  trySave(row) {
     try {
       this.onTrialComplete(row);
     } catch (error) {
-      this.emit("storage_error", { error: String(error) });
+      this.saveError = String(error?.message || error);
+      this.phase = PHASES.SAVE_ERROR;
+      this.emit("storage_error", { error: this.saveError, row });
+      return false;
     }
+    this.saveError = null;
+    this.phase = PHASES.FEEDBACK;
     this.emit("saved", { row });
+    return true;
+  }
+
+  retrySave() {
+    this.require(PHASES.SAVE_ERROR, "retrySave");
+    return this.trySave(this.lastRow);
   }
 
   next() {
@@ -282,11 +309,13 @@ export class SessionEngine {
             ensayo_condicion: trial.ensayo_condicion,
             ensayo_global: trial.ensayo_global,
             orden_williams: trial.orden_williams,
+            rotacion_materiales: trial.rotacion_materiales,
             condicion: condition,
             es_ultimo: this.index === this.schedule.length - 1,
             siguiente_es_practica: this.schedule[this.index + 1]?.es_practica ?? null,
             audio_inicial: trial.pedido.audio_inicial,
             audio_cambio: trial.pedido.audio_cambio,
+            audio_pregunta: trial.pedido.audio_pregunta ?? null,
             texto_inicial: trial.pedido.texto_inicial,
             cambio_texto: trial.pedido.cambio.texto,
           }
@@ -298,8 +327,10 @@ export class SessionEngine {
       pendingTimeMs: this.pendingTimeMs,
       lastRow: this.lastRow,
       rows: [...this.rows],
-      preSignalMs: this.stimuli.diseno.intervalo_pre_senal_ms,
+      intervalMs: this.stimuli.diseno.intervalo_comun_ms,
+      saveError: this.saveError || null,
       williamsOrder: this.williamsOrder,
+      rotation: this.rotation,
       participantId: this.participantId,
     };
   }

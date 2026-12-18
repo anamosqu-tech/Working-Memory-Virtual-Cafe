@@ -6,7 +6,10 @@ import { fileURLToPath } from "node:url";
 
 import {
   CATEGORIES,
+  assignmentForParticipant,
   buildSchedule,
+  callStartOffsetMs,
+  materialBlockFor,
   csvEscape,
   expectedIds,
   scoreSelection,
@@ -63,43 +66,93 @@ test("cada pedido tiene sus cuatro elementos y el correcto aplica el cambio", ()
   }
 });
 
-test("los cuatro órdenes de Williams balancean cada bloque en cada condición", () => {
+test("las cuatro secuencias de condiciones forman un cuadrado de Williams", () => {
+  assert.deepEqual(STIMULI.diseno.secuencias_condiciones, ["ABDC", "BCAD", "CDBA", "DACB"]);
   const balance = williamsBalance(STIMULI);
   assert.deepEqual(balance.issues, []);
   assert.equal(balance.ok, true);
-  for (let order = 1; order <= 4; order += 1) {
-    const row = STIMULI.diseno.williams[order - 1];
-    STIMULI.diseno.condiciones.forEach((condition, ci) => {
-      const block = row[ci];
-      assert.ok(["A", "B", "C", "D"].includes(block), `${condition.id} sin bloque`);
-    });
-  }
-  // Al combinar los cuatro órdenes, cada bloque aparece una vez por condición.
-  STIMULI.diseno.condiciones.forEach((condition, ci) => {
-    const counts = new Map();
-    for (const row of STIMULI.diseno.williams) counts.set(row[ci], (counts.get(row[ci]) || 0) + 1);
-    for (const block of ["A", "B", "C", "D"]) assert.equal(counts.get(block), 1, `${condition.id}/${block}`);
-  });
 });
 
 test("la programación contiene 2 prácticas y 16 experimentales, 4 por condición", () => {
   for (let order = 1; order <= 4; order += 1) {
-    const schedule = buildSchedule(STIMULI, order);
-    assert.equal(schedule.length, 18);
-    assert.equal(schedule.filter((t) => t.es_practica).length, 2);
-    assert.equal(schedule.filter((t) => !t.es_practica).length, 16);
-    assert.deepEqual(schedule.slice(0, 2).map((t) => t.ensayo_id), ["P1", "P2"]);
-    for (const condition of STIMULI.diseno.condiciones) {
-      assert.equal(schedule.filter((t) => !t.es_practica && t.condicion.id === condition.id).length, 4);
+    for (let rotation = 1; rotation <= 4; rotation += 1) {
+      const schedule = buildSchedule(STIMULI, order, { rotation });
+      assert.equal(schedule.length, 18);
+      assert.equal(schedule.filter((t) => t.es_practica).length, 2);
+      assert.equal(schedule.filter((t) => !t.es_practica).length, 16);
+      assert.deepEqual(schedule.slice(0, 2).map((t) => t.ensayo_id).sort(), ["P1", "P2"]);
+      for (const condition of STIMULI.diseno.condiciones) {
+        assert.equal(schedule.filter((t) => !t.es_practica && t.condicion.id === condition.id).length, 4);
+      }
+      const experimental = schedule.filter((t) => !t.es_practica);
+      assert.deepEqual([...new Set(experimental.map((t) => t.bloque))].sort(), ["A", "B", "C", "D"]);
+      // El orden de las condiciones sigue la secuencia elegida.
+      const sequence = STIMULI.diseno.secuencias_condiciones[order - 1];
+      const seen = [...new Set(experimental.map((t) => t.condicion.id))];
+      assert.deepEqual(seen, [...sequence].map((letter) => STIMULI.diseno.condiciones["ABCD".indexOf(letter)].id));
     }
-    const experimental = schedule.filter((t) => !t.es_practica);
-    assert.deepEqual([...new Set(experimental.map((t) => t.bloque))].sort(), ["A", "B", "C", "D"]);
-    const expectedRow = STIMULI.diseno.williams[order - 1];
-    STIMULI.diseno.condiciones.forEach((condition, ci) => {
-      const blocks = new Set(experimental.filter((t) => t.condicion.id === condition.id).map((t) => t.bloque));
-      assert.deepEqual([...blocks], [expectedRow[ci]]);
-    });
   }
+});
+
+test("el orden de las condiciones no cambia qué materiales recibe cada condición", () => {
+  for (let rotation = 1; rotation <= 4; rotation += 1) {
+    const byCondition = new Map();
+    for (let order = 1; order <= 4; order += 1) {
+      for (const trial of buildSchedule(STIMULI, order, { rotation }).filter((t) => !t.es_practica)) {
+        const set = byCondition.get(trial.condicion.id) || new Set();
+        set.add(trial.bloque);
+        byCondition.set(trial.condicion.id, set);
+      }
+    }
+    for (const [condition, blocks] of byCondition) assert.equal(blocks.size, 1, `${condition} rotación ${rotation}`);
+  }
+});
+
+test("las cuatro rotaciones reparten cada conjunto de pedidos por todas las condiciones", () => {
+  for (let ci = 0; ci < 4; ci += 1) {
+    const blocks = [1, 2, 3, 4].map((rotation) => materialBlockFor(ci, rotation));
+    assert.deepEqual([...blocks].sort(), ["A", "B", "C", "D"]);
+  }
+  for (let rotation = 1; rotation <= 4; rotation += 1) {
+    const blocks = [0, 1, 2, 3].map((ci) => materialBlockFor(ci, rotation));
+    assert.deepEqual([...blocks].sort(), ["A", "B", "C", "D"]);
+  }
+});
+
+test("64 participantes dan 4 por cada una de las 16 combinaciones de orden y rotación", () => {
+  const combos = new Map();
+  const practice = new Map();
+  for (let n = 0; n < 64; n += 1) {
+    const a = assignmentForParticipant(n);
+    const key = `${a.williamsOrder}-${a.rotation}`;
+    combos.set(key, (combos.get(key) || 0) + 1);
+    const full = `${key}-${a.practiceFirst}-${a.practiceCall}`;
+    practice.set(full, (practice.get(full) || 0) + 1);
+  }
+  assert.equal(combos.size, 16);
+  for (const count of combos.values()) assert.equal(count, 4);
+  // Cada combinación aparece con las cuatro configuraciones de práctica, una vez.
+  assert.equal(practice.size, 64);
+  assert.throws(() => assignmentForParticipant(-1));
+});
+
+test("una práctica incluye llamada y se equilibra la modalidad que se practica primero", () => {
+  const schedule = buildSchedule(STIMULI, 1, { practiceFirst: "mostrador", practiceCall: "quiosco" });
+  const practice = schedule.filter((t) => t.es_practica);
+  assert.equal(practice[0].condicion.interfaz, "mostrador");
+  assert.equal(practice[1].condicion.interfaz, "quiosco");
+  assert.equal(practice.filter((t) => t.condicion.llamada).length, 1);
+  assert.equal(practice.find((t) => t.condicion.llamada).condicion.interfaz, "quiosco");
+  const other = buildSchedule(STIMULI, 1, { practiceFirst: "quiosco", practiceCall: "mostrador" }).filter((t) => t.es_practica);
+  assert.equal(other[0].condicion.interfaz, "quiosco");
+  assert.equal(other.find((t) => t.condicion.llamada).condicion.interfaz, "mostrador");
+});
+
+test("la pregunta de la llamada empieza con la antelación necesaria para terminar en la señal", () => {
+  assert.equal(callStartOffsetMs(4000, 3200), 800);
+  assert.equal(callStartOffsetMs(4000, 4000), 0);
+  assert.throws(() => callStartOffsetMs(3000, 3200), /más larga que el intervalo/);
+  assert.throws(() => callStartOffsetMs(0, 1000));
 });
 
 test("las prácticas son distintas de los 16 pedidos experimentales", () => {
@@ -141,6 +194,7 @@ test("rectificar antes de confirmar puntúa el pedido final", () => {
   const engine = new SessionEngine({
     stimuli: STIMULI,
     williamsOrder: 3,
+    rotation: 3, // con la rotación 3 el conjunto A va al quiosco sin llamada
     participantId: "P-TEST",
     now: () => t,
   });
@@ -208,7 +262,7 @@ test("A1 en mostrador codificado correctamente produce 0 errores", () => {
 
 test("la participación en la llamada distingue los cuatro valores", () => {
   let t = 0;
-  const engine = new SessionEngine({ stimuli: STIMULI, williamsOrder: 4, participantId: "P-TEST", now: () => t });
+  const engine = new SessionEngine({ stimuli: STIMULI, williamsOrder: 4, rotation: 2, participantId: "P-TEST", now: () => t });
   engine.begin();
   const a1 = STIMULI.pedidos[0];
   const row = runTrial(engine, {
@@ -248,7 +302,7 @@ test("el CSV conserva los datos de todos los bloques y distingue prácticas", ()
   }
   const csv = toCsv(engine.rows);
   assert.ok(csv.startsWith("\uFEFF"));
-  assert.match(csv, /id_anonimo,orden_williams,bloque/);
+  assert.match(csv, /id_anonimo,orden_williams,rotacion_materiales,bloque/);
   const lines = csv.replace(/^\uFEFF/, "").trim().split("\r\n");
   assert.equal(lines.length, 19); // cabecera + 18 ensayos
   for (const block of ["A", "B", "C", "D", "PRACTICA"]) assert.ok(csv.includes(`,${block},`), block);
@@ -269,6 +323,7 @@ test("las fases del motor respetan audio, señal y confirmación", () => {
   const engine = new SessionEngine({
     stimuli: STIMULI,
     williamsOrder: 3,
+    rotation: 3,
     participantId: "P-TEST",
     now: () => t,
     onEvent: (event) => events.push(event.type),
@@ -295,4 +350,44 @@ test("las fases del motor respetan audio, señal y confirmación", () => {
   assert.equal(engine.phase, PHASES.FEEDBACK);
   assert.equal(events.at(-1), "saved");
   assert.ok(events.includes("signal"));
+});
+
+test("si falla el guardado el ensayo no se da por guardado y se puede reintentar", () => {
+  let t = 0;
+  let fail = true;
+  const stored = [];
+  const events = [];
+  const engine = new SessionEngine({
+    stimuli: STIMULI,
+    williamsOrder: 1,
+    participantId: "P-TEST",
+    now: () => t,
+    onEvent: (event) => events.push(event.type),
+    onTrialComplete: (row) => {
+      if (fail) throw new Error("cuota excedida");
+      stored.push(row);
+    },
+  });
+  engine.begin();
+  runTrial(engine, { ensayo: "P1", condicion: "quiosco_sin_llamada", t: 1000, selection: selectionFor(STIMULI.practica[0].correcto) });
+  assert.equal(engine.phase, PHASES.SAVE_ERROR);
+  assert.equal(events.includes("saved"), false);
+  assert.equal(events.at(-1), "storage_error");
+  assert.equal(engine.getState().saveError, "cuota excedida");
+  assert.equal(engine.rows.length, 1);
+  assert.throws(() => engine.next());
+  fail = false;
+  assert.equal(engine.retrySave(), true);
+  assert.equal(engine.phase, PHASES.FEEDBACK);
+  assert.equal(events.at(-1), "saved");
+  assert.equal(stored.length, 1);
+});
+
+test("las filas exportadas incluyen la rotación de materiales", () => {
+  const engine = new SessionEngine({ stimuli: STIMULI, williamsOrder: 2, rotation: 3, participantId: "P-TEST", now: () => 0 });
+  engine.begin();
+  const c1 = STIMULI.pedidos.find((p) => p.id === "C1"); // rotación 3: el conjunto C va al mostrador sin llamada
+  const row = runTrial(engine, { ensayo: "C1", condicion: "mostrador_sin_llamada", t: 0, selection: selectionFor(c1.correcto) });
+  assert.equal(row.rotacion_materiales, 3);
+  assert.equal(row.bloque, "C");
 });

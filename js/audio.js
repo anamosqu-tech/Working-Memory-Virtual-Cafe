@@ -19,6 +19,11 @@ export class AudioPlayer {
   }
 
   stop() {
+    if (this.overlay) {
+      this.overlay.pause();
+      this.overlay.src = "";
+      this.overlay = null;
+    }
     if (this.current) {
       this.current.pause();
       this.current.src = "";
@@ -50,6 +55,33 @@ export class AudioPlayer {
       audio.addEventListener("ended", () => finish(resolve, true), { once: true });
       audio.addEventListener("error", () => finish(reject, new Error(`No se pudo reproducir ${src}`)), { once: true });
       audio.play().catch((error) => finish(reject, error));
+    });
+  }
+
+  /** Duración en segundos de un archivo, sin reproducirlo. */
+  duration(src) {
+    return new Promise((resolve, reject) => {
+      const probe = new Audio();
+      probe.preload = "metadata";
+      probe.addEventListener("loadedmetadata", () => {
+        Number.isFinite(probe.duration) && probe.duration > 0
+          ? resolve(probe.duration)
+          : reject(new Error(`Duración desconocida: ${src}`));
+      }, { once: true });
+      probe.addEventListener("error", () => reject(new Error(`No se pudo leer ${src}`)), { once: true });
+      probe.src = src;
+    });
+  }
+
+  /** Reproduce sin detener el audio principal (la pregunta de la llamada). */
+  playOverlay(src, { volume = 1 } = {}) {
+    return new Promise((resolve, reject) => {
+      const overlay = new Audio(src);
+      overlay.volume = volume;
+      this.overlay = overlay;
+      overlay.addEventListener("ended", () => resolve(true), { once: true });
+      overlay.addEventListener("error", () => reject(new Error(`No se pudo reproducir ${src}`)), { once: true });
+      overlay.play().catch(reject);
     });
   }
 
