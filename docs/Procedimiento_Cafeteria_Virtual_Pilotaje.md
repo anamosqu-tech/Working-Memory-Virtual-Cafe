@@ -57,7 +57,7 @@ Con el consentimiento específico de cada participante, se grabarán la conversa
 
 ### Alcance de la interpretación
 
-Un mayor coste de la llamada en el mostrador sería compatible con la competencia por recursos verbales. El diseño no permite separar la interferencia sobre el mantenimiento del pedido del conflicto por utilizar la voz para ambas tareas. La misma carta reduce las diferencias de apoyo visual, aunque seleccionar una foto y nombrar el producto siguen siendo operaciones distintas.
+Un mayor coste de la llamada en el mostrador sería compatible con la competencia por recursos verbales. También podría explicarse por limitaciones centrales en la selección de respuestas concurrentes (Pashler, 1990) o por diferencias en la demanda de recuperación entre emitir el pedido de memoria y seleccionarlo con apoyo visual, aunque ambas modalidades dispongan de la misma carta (véase la diferencia entre recuerdo y reconocimiento en Uittenhove et al., 2019). El diseño no permite separar la interferencia sobre el mantenimiento del pedido del conflicto por utilizar la voz para ambas tareas, ni aislar la contribución relativa de estos mecanismos. La misma carta reduce las diferencias de apoyo visual, aunque seleccionar una foto y nombrar el producto siguen siendo operaciones distintas.
 
 ## Anexo A. Comprobaciones del pilotaje
 
@@ -86,4 +86,4 @@ Antes del piloto se fijará el mínimo aceptable por modalidad y la regla para r
 
 Las secuencias ABDC, BCAD, CDBA y DACB se asignarán a 16 personas cada una. Dentro de cada secuencia se repartirán cuatro rotaciones de los conjuntos de pedidos, con cuatro personas por rotación. Las letras representan las condiciones de la tabla inicial.
 
-Fuentes citadas. Baddeley, Lewis y Vallar (1984), Exploring the articulatory loop, doi.org/10.1080/14640748408402157. Baddeley (2012), doi.org/10.1146/annurev-psych-120710-100422. Jaroslawska et al. (2016), doi.org/10.3758/s13421-016-0636-5. Uittenhove et al. (2019), doi.org/10.1037/xge0000566. Williams (1949), doi.org/10.1071/CH9490149.
+Fuentes citadas. Baddeley, Lewis y Vallar (1984), Exploring the articulatory loop, doi.org/10.1080/14640748408402157. Baddeley (2012), doi.org/10.1146/annurev-psych-120710-100422. Jaroslawska et al. (2016), doi.org/10.3758/s13421-016-0636-5. Pashler (1990), J Exp Psychol Hum Percept Perform, 16(4), 826-842, PMID 2148595. Uittenhove et al. (2019), doi.org/10.1037/xge0000566. Williams (1949), doi.org/10.1071/CH9490149.
