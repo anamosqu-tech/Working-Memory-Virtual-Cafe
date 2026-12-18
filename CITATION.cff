@@ -13,7 +13,7 @@ abstract: >-
   experimental (4 condiciones, 16 ensayos), los estímulos, los guiones
   de voz, las pruebas automatizadas y scripts de generación de material.
 authors:
-  - family-names: Mosquero
+  - family-names: Mosqueira Ascaso
     given-names: Ana
 repository-code: https://github.com/anamosqu-tech/Working-Memory-Virtual-Cafe
 license: MIT
