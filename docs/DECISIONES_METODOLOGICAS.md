@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.4 — 19/12/2026**  
+**Versión 1.5 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -90,6 +90,10 @@ Se codificarán por separado los errores de los elementos mantenidos y del eleme
 
 Con consentimiento específico, se grabarán la conversación y el pedido oral. Se registrarán el orden de respuesta, las rectificaciones, el pedido confirmado y las selecciones táctiles. Las marcas temporales de la señal, las respuestas y la confirmación permitirán examinar el solapamiento entre tareas. La sincronización deberá verificarse en el pilotaje.
 
+### Rendimiento en la llamada (ACORDADO)
+
+Se registrará, como medida secundaria, la participación y la pertinencia de la respuesta a cada pregunta telefónica mediante una escala ordinal: 0 = no responde pese a tener oportunidad; 1 = respuesta ajena a la pregunta; 2 = respuesta pertinente. Los ensayos sin llamada y las preguntas sin oportunidad efectiva de respuesta se registrarán como no aplicables y sin puntuación, distinguiendo ambos motivos. Se conservarán la latencia desde el final de la pregunta hasta el inicio de la respuesta, la duración del habla y el solapamiento temporal con la ejecución del pedido. Si no hay respuesta, la latencia no se imputará como cero. No se evaluarán riqueza léxica, corrección gramatical ni calidad comunicativa. Durante el pilotaje, dos evaluadores comprobarán la fiabilidad de la codificación de pertinencia. El número de preguntas por ensayo y la agregación de las puntuaciones, si procede, se concretarán con el guion y la cronología.
+
 ### Participantes y contrabalanceo
 
 La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos inclusive. Se utilizará un cuadrado de Williams para contrabalancear el orden de las condiciones. La rotación de los conjuntos de pedidos se organizará de forma independiente. La asignación concreta para las 16 condiciones y la justificación del tamaño muestral siguen pendientes.
@@ -100,7 +104,7 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 |---|---|
 | Asignación y pilotaje | Concretar secuencias de Williams, rotaciones de materiales, duración de los ensayos y descansos. Número de ensayos aprobado: 64 experimentales y 2 de práctica |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
-| Variables | Precisión proporcional y clasificación de errores aprobadas. Queda precisar la operacionalización del rendimiento en la llamada y el manual de codificación de casos ambiguos |
+| Variables | Precisión proporcional, errores y rendimiento telefónico aprobados. Quedan el manual de casos ambiguos, la comprobación de fiabilidad y la agregación de puntuaciones si hay varias preguntas por ensayo |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
 | Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
@@ -123,5 +127,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 | 19/12/2026 | 1.2 | Se aprueban cuatro bloques de 16 ensayos, cuatro repeticiones por condición, dos ensayos de práctica y tres descansos. |
 | 19/12/2026 | 1.3 | Se aprueba la proporción de productos correctos del pedido confirmado como variable dependiente principal y el registro separado de adiciones. |
 | 19/12/2026 | 1.4 | Se aprueba la clasificación de errores en omisión, perseveración, sustitución e intrusión, con rectificaciones separadas y reglas para evitar duplicidades. |
+| 19/12/2026 | 1.5 | Se aprueba la escala ordinal de participación y pertinencia telefónica (0–2), con medidas temporales y comprobación de fiabilidad. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
