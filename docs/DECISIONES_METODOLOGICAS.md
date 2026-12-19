@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.9 — 19/12/2026**  
+**Versión 2.0 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -61,7 +61,19 @@ Se evitará la superposición acústica entre las voces de los interlocutores y 
 
 ## D04. Materiales (ACUERDO PREVIO CONSERVADO)
 
-- Carta de 18 productos, distribuidos en seis categorías semánticas de tres productos: principal, acompañamiento, bebida fría, bebida caliente, bollería y fruta.
+- [Carta de 18 productos recuperada de la rama pilotaje](Carta_18_productos.csv), distribuida en seis categorías semánticas de tres productos. Se conserva el catálogo original y sus correspondencias con las normas de alimentos, sin atribuir puntuaciones a productos sin entrada específica.
+
+| Categoría | Productos |
+|---|---|
+| Principal | Pincho de tortilla, sándwich mixto, hamburguesa |
+| Acompañamiento | Patatas fritas, ensalada, croquetas |
+| Bebida fría | Agua, Coca-Cola, zumo de naranja |
+| Bebida caliente | Café con leche, té, chocolate caliente |
+| Bollería | Cruasán, magdalena, dónut |
+| Fruta | Manzana, plátano, pera |
+
+Aquarius apareció en ejemplos históricos, pero no forma parte del catálogo recuperado. Se conservará la carta acordada hasta que se apruebe expresamente cualquier cambio.
+
 - Los productos se seleccionarán entre los habituales de una cafetería universitaria. Se priorizarán la familiaridad de los nombres y la naturalidad del pedido frente a una igualación estricta de la longitud silábica y la duración acústica.
 - Cada pedido contendrá de dos a cinco productos de categorías distintas. Se rotarán las categorías y la posición inicial del producto sustituido. El postre podrá aparecer en pedidos de distinta carga.
 - La fórmula de actualización «Mejor ponme…» se mantendrá con y sin llamada. Queda por concretar la matriz de pedidos para las cuatro cargas y comprobar el equilibrio de frecuencias, posiciones y direcciones de sustitución.
@@ -142,5 +154,6 @@ El contraste principal estimará la diferencia entre el coste de la llamada en e
 | 19/12/2026 | 1.7 | Se aprueba el contrabalanceo mediante 16 secuencias de Williams con cuatro participantes por secuencia y rotación independiente de los materiales. |
 | 19/12/2026 | 1.8 | Se adopta el modelo mixto binomial para la precisión, con los tres factores, sus interacciones y contraste principal modalidad × llamada. |
 | 19/12/2026 | 1.9 | Se recupera el muestreo de conveniencia y se retira la cifra fija de participantes del diseño vigente. Se mantiene el contrabalanceo de 16 secuencias con asignación equilibrada según disponibilidad. |
+| 19/12/2026 | 2.0 | Se recupera en main la carta original de 18 productos de la rama pilotaje, sin modificar sus estímulos ni valoraciones. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
