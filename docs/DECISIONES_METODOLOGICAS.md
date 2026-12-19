@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.6 — 19/12/2026**  
+**Versión 1.7 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -98,13 +98,15 @@ Se registrará, como medida secundaria, la participación y la pertinencia de la
 
 ### Participantes y contrabalanceo
 
-La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos inclusive. Se utilizará un cuadrado de Williams para contrabalancear el orden de las condiciones. La rotación de los conjuntos de pedidos se organizará de forma independiente. La asignación concreta para las 16 condiciones y la justificación del tamaño muestral siguen pendientes.
+La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos inclusive.
+
+Se utilizará un cuadrado de Williams de 16 secuencias para contrabalancear las 16 condiciones. Con la muestra prevista, se asignarán cuatro participantes a cada secuencia por bloque. Los cuatro bloques tendrán las 16 condiciones una vez cada uno. Las secuencias podrán rotarse entre bloques, manteniendo el equilibrio y comprobando las transiciones entre bloques por separado. La rotación de los conjuntos de pedidos será independiente del orden de las condiciones, con el fin de evitar asociaciones sistemáticas entre alimentos y condiciones. La tabla de asignación concreta y su comprobación están pendientes de implementación. La compatibilidad de N = 64 con el contrabalanceo no acredita potencia estadística; se requiere justificarla para el diseño vigente.
 
 ## D05. Decisiones pendientes de cierre
 
 | Área | Estado |
 |---|---|
-| Asignación y pilotaje | Concretar secuencias de Williams, rotaciones de materiales, duración de los ensayos y descansos. Número de ensayos aprobado: 64 experimentales y 2 de práctica |
+| Asignación y pilotaje | Aprobadas 16 secuencias de Williams, cuatro participantes por secuencia y rotación independiente de materiales. Pendiente generar y verificar la tabla de asignación, las transiciones entre bloques y la duración de ensayos y descansos |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
 | Variables | Precisión proporcional, errores y rendimiento telefónico aprobados. Quedan el manual de casos ambiguos, la comprobación de fiabilidad y la agregación de puntuaciones si hay varias preguntas por ensayo |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
@@ -131,5 +133,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 | 19/12/2026 | 1.4 | Se aprueba la clasificación de errores en omisión, perseveración, sustitución e intrusión, con rectificaciones separadas y reglas para evitar duplicidades. |
 | 19/12/2026 | 1.5 | Se aprueba la escala ordinal de participación y pertinencia telefónica (0–2), con medidas temporales y comprobación de fiabilidad. |
 | 19/12/2026 | 1.6 | Se aprueba la secuencia con dos preguntas relacionadas y actualización durante una pausa de la llamada, evitando voces superpuestas. Duraciones y control temporal sujetos a pilotaje. |
+| 19/12/2026 | 1.7 | Se aprueba el contrabalanceo mediante 16 secuencias de Williams con cuatro participantes por secuencia y rotación independiente de los materiales. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
