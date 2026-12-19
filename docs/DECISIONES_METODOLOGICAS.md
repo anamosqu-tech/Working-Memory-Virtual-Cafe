@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.5 — 19/12/2026**  
+**Versión 1.6 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -45,17 +45,19 @@ Diseño factorial **intrasujeto 2 × 2 × 4**, con medidas repetidas en los tres
 
 Los identificadores son etiquetas descriptivas, no el orden de presentación. La predicción adicional es que, al aumentar la carga de memoria, aumente el coste de la interferencia, especialmente en el mostrador. No se ha decidido todavía la operacionalización estadística del contraste de interacción con la carga.
 
-## D03. Secuencia de un ensayo (ACORDADO en su estructura, tiempos pendientes)
+## D03. Secuencia de un ensayo (ACORDADA, duraciones sujetas a pilotaje)
 
 1. El participante recibe oralmente un pedido de entre dos y cinco productos de una persona que permanece en la mesa.
-2. En la condición con interferencia, se inicia una llamada telefónica y el participante conversa mientras mantiene el pedido.
-3. Durante la llamada, la persona de la mesa dice «Mejor ponme…» y nombra el nuevo producto. El participante sustituye un solo elemento por otro de la misma categoría y conserva los demás. El número de productos permanece constante.
-4. Realiza el pedido actualizado en la modalidad correspondiente, verbal o táctil, mientras atiende la llamada.
-5. En las condiciones sin llamada se conserva la misma estructura de pedido, sustitución y respuesta, sin conversación concurrente.
+2. En la condición con interferencia, comienza una llamada con una primera pregunta de elección sobre una situación universitaria cotidiana, independiente semánticamente del pedido. El participante responde.
+3. En una pausa entre turnos, la persona de la mesa dice «Mejor ponme…» y nombra el nuevo producto. El participante sustituye un solo elemento por otro de la misma categoría y conserva los demás. El número de productos permanece constante.
+4. Se reanuda la conversación con una segunda pregunta relacionada con la primera, que solicita el motivo de la elección («¿Por qué?»).
+5. La señal marca el inicio de la ejecución: el participante realiza el pedido actualizado en la modalidad correspondiente mientras atiende la llamada. En el mostrador se admite la alternancia de turnos de habla.
+6. La confirmación del pedido detiene el cronómetro.
+7. En las condiciones sin llamada se conserva la estructura de pedido, sustitución y respuesta, sin conversación concurrente.
 
-Ejemplo ilustrativo de carga cinco: sándwich (principal), patatas (acompañamiento), Coca-Cola (bebida fría), café (bebida caliente) y manzana (postre). Durante la llamada, la persona de la mesa dice «Mejor ponme una ensalada». La ensalada sustituye a las patatas.
+Ejemplo ilustrativo: sándwich, patatas y Coca-Cola. La llamada pregunta «¿Prefieres estudiar en casa o en la biblioteca?». El participante responde «En la biblioteca». En la pausa, la persona de la mesa dice «Mejor ponme una ensalada». El interlocutor telefónico pregunta «¿Por qué?» y el participante ejecuta el pedido tras la señal mientras atiende esa segunda pregunta.
 
-El momento de actualización durante la llamada es deliberado y sustituye las cronologías previas que iniciaban la llamada después de la modificación. Las duraciones exactas, la gestión de solapamientos, los turnos de habla, la inteligibilidad y la equivalencia temporal entre condiciones requieren resolución y pilotaje. No se afirma que el paradigma aísle la actualización de los procesos perceptivos o de selección de respuesta.
+Se evitará la superposición acústica entre las voces de los interlocutores y se presentará el cambio en una pausa conversacional. La llamada permanece activa, aunque la actualización se produce entre turnos de habla y no durante producción verbal simultánea. El pilotaje determinará las duraciones, la regla temporal de presentación del cambio, el manejo de ausencia de respuesta a la primera pregunta y la equivalencia temporal entre condiciones. Se registrará la exposición efectiva a la llamada y el solapamiento durante la ejecución. El diseño no permite aislar la interferencia específica de la actualización frente a los demás procesos cognitivos concurrentes.
 
 ## D04. Materiales (ACUERDO PREVIO CONSERVADO)
 
@@ -92,7 +94,7 @@ Con consentimiento específico, se grabarán la conversación y el pedido oral. 
 
 ### Rendimiento en la llamada (ACORDADO)
 
-Se registrará, como medida secundaria, la participación y la pertinencia de la respuesta a cada pregunta telefónica mediante una escala ordinal: 0 = no responde pese a tener oportunidad; 1 = respuesta ajena a la pregunta; 2 = respuesta pertinente. Los ensayos sin llamada y las preguntas sin oportunidad efectiva de respuesta se registrarán como no aplicables y sin puntuación, distinguiendo ambos motivos. Se conservarán la latencia desde el final de la pregunta hasta el inicio de la respuesta, la duración del habla y el solapamiento temporal con la ejecución del pedido. Si no hay respuesta, la latencia no se imputará como cero. No se evaluarán riqueza léxica, corrección gramatical ni calidad comunicativa. Durante el pilotaje, dos evaluadores comprobarán la fiabilidad de la codificación de pertinencia. El número de preguntas por ensayo y la agregación de las puntuaciones, si procede, se concretarán con el guion y la cronología.
+Se registrará, como medida secundaria, la participación y la pertinencia de la respuesta a cada pregunta telefónica mediante una escala ordinal: 0 = no responde pese a tener oportunidad; 1 = respuesta ajena a la pregunta; 2 = respuesta pertinente. Los ensayos sin llamada y las preguntas sin oportunidad efectiva de respuesta se registrarán como no aplicables y sin puntuación, distinguiendo ambos motivos. Se conservarán la latencia desde el final de la pregunta hasta el inicio de la respuesta, la duración del habla y el solapamiento temporal con la ejecución del pedido. Si no hay respuesta, la latencia no se imputará como cero. No se evaluarán riqueza léxica, corrección gramatical ni calidad comunicativa. Durante el pilotaje, dos evaluadores comprobarán la fiabilidad de la codificación de pertinencia. Se formularán dos preguntas relacionadas (elección y motivo) por ensayo con llamada. Se conservará la puntuación de cada pregunta por separado; la agregación de puntuaciones y el guion concreto quedan pendientes.
 
 ### Participantes y contrabalanceo
 
@@ -128,5 +130,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 | 19/12/2026 | 1.3 | Se aprueba la proporción de productos correctos del pedido confirmado como variable dependiente principal y el registro separado de adiciones. |
 | 19/12/2026 | 1.4 | Se aprueba la clasificación de errores en omisión, perseveración, sustitución e intrusión, con rectificaciones separadas y reglas para evitar duplicidades. |
 | 19/12/2026 | 1.5 | Se aprueba la escala ordinal de participación y pertinencia telefónica (0–2), con medidas temporales y comprobación de fiabilidad. |
+| 19/12/2026 | 1.6 | Se aprueba la secuencia con dos preguntas relacionadas y actualización durante una pausa de la llamada, evitando voces superpuestas. Duraciones y control temporal sujetos a pilotaje. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
