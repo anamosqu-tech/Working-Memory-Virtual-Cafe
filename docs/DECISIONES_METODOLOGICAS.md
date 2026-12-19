@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.2 — 19/12/2026**  
+**Versión 1.3 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -71,6 +71,10 @@ El momento de actualización durante la llamada es deliberado y sustituye las cr
 - Cada participante podrá elegir el orden de respuesta y rectificar hasta confirmar, sin límite temporal prefijado. No recibirá avisos de error durante los ensayos experimentales.
 - La señal iniciará el cronometraje. La pulsación del mismo botón virtual en ambas modalidades confirmará el pedido y detendrá el cronómetro. La codificación posterior de la respuesta oral quedará fuera de ese tiempo.
 
+### Variable dependiente principal (ACORDADA)
+
+La precisión del pedido definitivo se operativizará mediante la proporción de productos correctos: número de productos correctos del pedido actualizado presentes al confirmar, dividido por el número de productos solicitados (2, 3, 4 o 5). Se contará cada producto esperado como máximo una vez. Se conservarán también el numerador y el denominador por ensayo para el análisis estadístico. Las adiciones de productos no solicitados se registrarán por separado; por ello, una proporción de 1 no implica necesariamente ausencia de adiciones. Las rectificaciones se registrarán, pero la precisión principal reflejará el pedido confirmado. El tiempo de ejecución y el rendimiento en la llamada se conservarán como medidas complementarias.
+
 ### Registro de las dos tareas
 
 Con consentimiento específico, se grabarán la conversación y el pedido oral. Se registrarán el orden de respuesta, las rectificaciones, el pedido confirmado y las selecciones táctiles. Las marcas temporales de la señal, las respuestas y la confirmación permitirán examinar el solapamiento entre tareas. La sincronización deberá verificarse en el pilotaje.
@@ -85,7 +89,7 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 |---|---|
 | Asignación y pilotaje | Concretar secuencias de Williams, rotaciones de materiales, duración de los ensayos y descansos. Número de ensayos aprobado: 64 experimentales y 2 de práctica |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
-| Variables | Se conservan como medidas previstas la precisión/errores del pedido, el tiempo de respuesta y el rendimiento en la llamada; falta fijar medida primaria, denominador y clasificación de errores |
+| Variables | Precisión proporcional aprobada, con numerador y denominador por ensayo y adiciones separadas. Queda precisar la clasificación de errores y la operacionalización del rendimiento en la llamada |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
 | Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
@@ -106,5 +110,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 | 19/12/2026 | 1.0 | Se registra la confirmación expresa del diseño 2 × 2 × 4 (16 condiciones) y la estructura de la llamada concurrente. Se separan las decisiones acordadas de las cuestiones pendientes. |
 | 19/12/2026 | 1.1 | Se recuperan los acuerdos sobre estímulos, instrucción de cambio, presentación, respuesta, registro, muestra prevista y contrabalanceo. Se distinguen las tres versiones del diseño. |
 | 19/12/2026 | 1.2 | Se aprueban cuatro bloques de 16 ensayos, cuatro repeticiones por condición, dos ensayos de práctica y tres descansos. |
+| 19/12/2026 | 1.3 | Se aprueba la proporción de productos correctos del pedido confirmado como variable dependiente principal y el registro separado de adiciones. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
