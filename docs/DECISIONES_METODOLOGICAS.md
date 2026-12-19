@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.7 — 19/12/2026**  
+**Versión 1.8 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -43,7 +43,7 @@ Diseño factorial **intrasujeto 2 × 2 × 4**, con medidas repetidas en los tres
 | C15 | Quiosco táctil | Con llamada | 4 |
 | C16 | Quiosco táctil | Con llamada | 5 |
 
-Los identificadores son etiquetas descriptivas, no el orden de presentación. La predicción adicional es que, al aumentar la carga de memoria, aumente el coste de la interferencia, especialmente en el mostrador. No se ha decidido todavía la operacionalización estadística del contraste de interacción con la carga.
+Los identificadores son etiquetas descriptivas, no el orden de presentación. La predicción adicional es que, al aumentar la carga de memoria, aumente el coste de la interferencia, especialmente en el mostrador. El contraste principal será la interacción modalidad × llamada, promediada de forma equilibrada sobre las cuatro cargas. La interacción triple con la carga constituye una hipótesis adicional.
 
 ## D03. Secuencia de un ensayo (ACORDADA, duraciones sujetas a pilotaje)
 
@@ -102,6 +102,12 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 
 Se utilizará un cuadrado de Williams de 16 secuencias para contrabalancear las 16 condiciones. Con la muestra prevista, se asignarán cuatro participantes a cada secuencia por bloque. Los cuatro bloques tendrán las 16 condiciones una vez cada uno. Las secuencias podrán rotarse entre bloques, manteniendo el equilibrio y comprobando las transiciones entre bloques por separado. La rotación de los conjuntos de pedidos será independiente del orden de las condiciones, con el fin de evitar asociaciones sistemáticas entre alimentos y condiciones. La tabla de asignación concreta y su comprobación están pendientes de implementación. La compatibilidad de N = 64 con el contrabalanceo no acredita potencia estadística; se requiere justificarla para el diseño vigente.
 
+### Análisis estadístico principal (ACORDADO)
+
+Se propone un modelo lineal generalizado mixto binomial con enlace logit para analizar la probabilidad de acierto de los productos del pedido actualizado. Se registrará un resultado binario por cada producto esperado (correcto/incorrecto), conservando el número de aciertos y el número objetivo de productos por ensayo. Se incluirán como efectos fijos la modalidad, la presencia de llamada, la carga de memoria como factor de cuatro niveles y sus interacciones. Se tendrán en cuenta las medidas repetidas mediante efectos aleatorios de participante y, según la estructura final de los materiales, de producto y ensayo dentro de participante. Se especificará y comprobará la estructura de pendientes aleatorias apropiada, la convergencia y el ajuste antes del análisis definitivo.
+
+El contraste principal estimará la diferencia entre el coste de la llamada en el mostrador y en el quiosco, en términos de probabilidades predichas promediadas de forma equilibrada sobre las cuatro cargas. La interacción modalidad × llamada × carga será una hipótesis adicional. Se informarán tamaños del efecto e intervalos de confianza del 95 %. Los modelos específicos de tiempos, errores y rendimiento telefónico, el control de multiplicidad y la justificación de potencia quedan pendientes. El análisis se realizará en Python, conforme al acuerdo anterior, con herramientas capaces de ajustar y verificar el modelo mixto.
+
 ## D05. Decisiones pendientes de cierre
 
 | Área | Estado |
@@ -109,7 +115,7 @@ Se utilizará un cuadrado de Williams de 16 secuencias para contrabalancear las 
 | Asignación y pilotaje | Aprobadas 16 secuencias de Williams, cuatro participantes por secuencia y rotación independiente de materiales. Pendiente generar y verificar la tabla de asignación, las transiciones entre bloques y la duración de ensayos y descansos |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
 | Variables | Precisión proporcional, errores y rendimiento telefónico aprobados. Quedan el manual de casos ambiguos, la comprobación de fiabilidad y la agregación de puntuaciones si hay varias preguntas por ensayo |
-| Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
+| Plan estadístico | Aprobado el GLMM binomial como análisis principal. Pendiente especificar estructura final de efectos aleatorios, modelos secundarios, multiplicidad y potencia |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
 | Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
 | Integración de ramas y actualización de protocolo, README histórico, software y pruebas | Pendientes; no se ha implementado este diseño por el mero registro de las decisiones |
@@ -134,5 +140,6 @@ Se utilizará un cuadrado de Williams de 16 secuencias para contrabalancear las 
 | 19/12/2026 | 1.5 | Se aprueba la escala ordinal de participación y pertinencia telefónica (0–2), con medidas temporales y comprobación de fiabilidad. |
 | 19/12/2026 | 1.6 | Se aprueba la secuencia con dos preguntas relacionadas y actualización durante una pausa de la llamada, evitando voces superpuestas. Duraciones y control temporal sujetos a pilotaje. |
 | 19/12/2026 | 1.7 | Se aprueba el contrabalanceo mediante 16 secuencias de Williams con cuatro participantes por secuencia y rotación independiente de los materiales. |
+| 19/12/2026 | 1.8 | Se adopta el modelo mixto binomial para la precisión, con los tres factores, sus interacciones y contraste principal modalidad × llamada. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
