@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.3 — 19/12/2026**  
+**Versión 1.4 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -75,6 +75,17 @@ El momento de actualización durante la llamada es deliberado y sustituye las cr
 
 La precisión del pedido definitivo se operativizará mediante la proporción de productos correctos: número de productos correctos del pedido actualizado presentes al confirmar, dividido por el número de productos solicitados (2, 3, 4 o 5). Se contará cada producto esperado como máximo una vez. Se conservarán también el numerador y el denominador por ensayo para el análisis estadístico. Las adiciones de productos no solicitados se registrarán por separado; por ello, una proporción de 1 no implica necesariamente ausencia de adiciones. Las rectificaciones se registrarán, pero la precisión principal reflejará el pedido confirmado. El tiempo de ejecución y el rendimiento en la llamada se conservarán como medidas complementarias.
 
+### Clasificación de errores (ACORDADA)
+
+| Tipo | Definición operativa |
+|---|---|
+| Omisión | Ausencia de un producto esperado sin otro producto que lo sustituya. |
+| Perseveración | Conservación del producto retirado tras la instrucción de cambio en lugar de su sustituto. |
+| Sustitución | Selección o denominación de un producto incorrecto en lugar de uno esperado, distinta de la perseveración. |
+| Intrusión | Adición de un producto que no corresponde al pedido actualizado y que no se ha contabilizado como sustitución o perseveración. |
+
+Se codificarán por separado los errores de los elementos mantenidos y del elemento actualizado. La clasificación será mutuamente excluyente para cada discrepancia: una sustitución o perseveración no se contabilizará además como omisión e intrusión. Las adiciones brutas se registrarán también como medida descriptiva independiente, sin sumarlas de nuevo al total de errores clasificados. Las rectificaciones anteriores a la confirmación se registrarán por separado; si el pedido final es correcto, no se penalizarán en la precisión principal. La atribución de cada tipo de error a un mecanismo cognitivo se interpretará con cautela.
+
 ### Registro de las dos tareas
 
 Con consentimiento específico, se grabarán la conversación y el pedido oral. Se registrarán el orden de respuesta, las rectificaciones, el pedido confirmado y las selecciones táctiles. Las marcas temporales de la señal, las respuestas y la confirmación permitirán examinar el solapamiento entre tareas. La sincronización deberá verificarse en el pilotaje.
@@ -89,7 +100,7 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 |---|---|
 | Asignación y pilotaje | Concretar secuencias de Williams, rotaciones de materiales, duración de los ensayos y descansos. Número de ensayos aprobado: 64 experimentales y 2 de práctica |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
-| Variables | Precisión proporcional aprobada, con numerador y denominador por ensayo y adiciones separadas. Queda precisar la clasificación de errores y la operacionalización del rendimiento en la llamada |
+| Variables | Precisión proporcional y clasificación de errores aprobadas. Queda precisar la operacionalización del rendimiento en la llamada y el manual de codificación de casos ambiguos |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
 | Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
@@ -111,5 +122,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 | 19/12/2026 | 1.1 | Se recuperan los acuerdos sobre estímulos, instrucción de cambio, presentación, respuesta, registro, muestra prevista y contrabalanceo. Se distinguen las tres versiones del diseño. |
 | 19/12/2026 | 1.2 | Se aprueban cuatro bloques de 16 ensayos, cuatro repeticiones por condición, dos ensayos de práctica y tres descansos. |
 | 19/12/2026 | 1.3 | Se aprueba la proporción de productos correctos del pedido confirmado como variable dependiente principal y el registro separado de adiciones. |
+| 19/12/2026 | 1.4 | Se aprueba la clasificación de errores en omisión, perseveración, sustitución e intrusión, con rectificaciones separadas y reglas para evitar duplicidades. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
