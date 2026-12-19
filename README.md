@@ -3,42 +3,35 @@
 [Ana Mosqueira Ascaso](https://github.com/anamosqu-tech) · Máster en Neurociencia · Universidad Complutense de Madrid  
 Procedimientos Experimentales · Curso 2026–2027
 
-> **Actualización metodológica (19/12/2026).** El diseño acordado para el estudio previsto es ahora factorial intrasujeto **2 × 2 × 4 (16 condiciones experimentales)**: modalidad de pedido × presencia de llamada × carga de memoria (2–5 productos). La llamada comienza antes de la actualización y continúa durante la ejecución. Consultar el [registro maestro de decisiones metodológicas](docs/DECISIONES_METODOLOGICAS.md), que prevalece sobre las descripciones anteriores del diseño. El protocolo, la demostración y el resto de este README conservan su versión anterior y están pendientes de adaptación; el nuevo diseño no está implementado.
+**Propuesta de investigación teórica. Diseño factorial intrasujeto 2 × 2 × 4: modalidad de pedido × presencia de llamada × carga de memoria.**
 
-**¿Cuánto afecta una llamada a la precisión de un pedido cuando se hace en voz alta o mediante una pantalla táctil?**
+[Protocolo experimental consolidado](docs/Protocolo_Experimental_Consolidado.md) · [Registro maestro de decisiones](docs/DECISIONES_METODOLOGICAS.md) · [Carta de 18 productos](docs/Carta_18_productos.csv)
 
-En esta cafetería virtual, el participante escucha un pedido de cuatro productos. Antes de pedir, recibe un cambio de última hora. Debe recordar los tres productos que se mantienen e incorporar el nuevo. En unos ensayos comunica el pedido al camarero y en otros selecciona fotografías en un quiosco.
+## Diseño vigente (19/12/2026)
 
-[Consultar el protocolo y el anexo](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Descargar el protocolo en Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx) · [Probar la demostración](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/)
+Se estudiará el efecto de atender una conversación telefónica sobre la precisión de un pedido que se debe mantener, actualizar y recuperar en una cafetería virtual. La llamada comienza antes de la modificación del pedido. Esta se presenta durante una pausa de la conversación, que se reanuda durante la ejecución. Se compararán el mostrador verbal y el quiosco táctil, ambos con acceso a la misma carta fotográfica.
 
-## Diseño del estudio
+| Factor | Niveles |
+|---|---|
+| Modalidad de ejecución | Mostrador verbal; quiosco táctil |
+| Interferencia | Sin llamada; con llamada |
+| Carga de memoria | 2, 3, 4 y 5 productos |
 
-La hipótesis principal es que atender una llamada reducirá más los aciertos en el mostrador que en el quiosco. Para evaluarla, se comparará la pérdida de aciertos entre los ensayos sin llamada y con llamada en cada modalidad de respuesta.
+Cada participante realizará 16 condiciones, cuatro ensayos por condición, distribuidos en cuatro bloques de 16. Habrá dos prácticas adicionales. La muestra será de conveniencia, formada por estudiantes universitarios de máster de 22 a 27 años, sin tamaño fijo en esta propuesta teórica. Se empleará un cuadrado de Williams de 16 secuencias con rotación independiente de los materiales.
 
-| Diseño intrasujeto 2 × 2 | Sin llamada | Con llamada |
-| --- | --- | --- |
-| Mostrador · respuesta oral | 4 ensayos | 4 ensayos |
-| Quiosco · selección táctil | 4 ensayos | 4 ensayos |
-
-Se prevé que 64 estudiantes universitarios realicen dos ensayos de práctica y 16 experimentales. La medida principal será el número de productos correctos al confirmar el pedido actualizado (0–4). Se registrarán por separado las adiciones y el tiempo de ejecución.
-
-Un mayor coste de la llamada en el mostrador sería compatible con una mayor interferencia verbal. La interpretación también debe considerar la coordinación de los turnos de habla y las diferencias entre nombrar un producto y seleccionar su fotografía.
+La medida principal será la proporción de productos esperados correctamente recuperados en el pedido confirmado. Se registrarán también los tipos de error, las rectificaciones, el tiempo de ejecución y el rendimiento telefónico. El análisis principal utilizará un modelo mixto binomial. La hipótesis predice un mayor coste de la llamada en el mostrador, y se examinará cómo varía con la carga de memoria.
 
 ## Estado del proyecto
 
-El estudio está en fase previa al pilotaje. Este repositorio contiene el protocolo y un prototipo en A-Frame y WebXR. No se presentan datos de participantes.
+El protocolo consolidado recoge el diseño metodológico acordado. La matriz exacta de ensayos, los guiones, el pilotaje y la adaptación del software están pendientes. No se han recogido datos de participantes.
 
-**La demostración corresponde a una versión anterior.** Utilícese solo con datos ficticios. Falta validar el guardado y la recuperación de los registros.
+[Probar la demostración anterior](https://anamosqu-tech.github.io/Working-Memory-Virtual-Cafe/). El prototipo existente en A-Frame y WebXR **no implementa el diseño vigente** y solo debe utilizarse con datos ficticios.
 
-| Aspecto | Protocolo para pilotaje | Demostración actual |
-|---|---|---|
-| Materiales | Cuatro productos de seis categorías disponibles y una sustitución por ensayo | Cuatro categorías con sustituciones o eliminaciones |
-| Llamada | La pregunta termina al sonar la señal | La llamada comienza con la señal |
-| Apoyo visual y confirmación | Misma carta fotográfica y mismo botón en ambas modalidades | Iconos en el quiosco y carta opcional en el mostrador, con controles diferentes |
-| Orden | Cuatro secuencias de Williams y rotación independiente de los conjuntos de pedidos | Condiciones en orden fijo y rotación de los materiales |
-| Registro | Aciertos, adiciones, tiempo y participación. Audio con consentimiento específico y marcas sincronizadas para el pilotaje | Errores por categoría, tiempos y participación en un CSV local, sin grabación sincronizada |
+## Documentación histórica del prototipo
 
-El protocolo describe el estudio previsto. Los apartados siguientes documentan el fundamento y la versión de demostración que se puede ejecutar hoy.
+Los apartados siguientes describen versiones anteriores (diseño 2 × 2) y conservan la información técnica y las referencias del repositorio. Sus tamaños muestrales, cronología, variables y análisis no representan la metodología vigente.
+
+Protocolos históricos: [Markdown](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.md) · [Word](docs/Procedimiento_Cafeteria_Virtual_Pilotaje.docx).
 
 ## Resumen de la demostración
 
