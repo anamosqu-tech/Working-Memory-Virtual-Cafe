@@ -3,6 +3,8 @@
 [Ana Mosqueira Ascaso](https://github.com/anamosqu-tech) · Máster en Neurociencia · Universidad Complutense de Madrid  
 Procedimientos Experimentales · Curso 2026–2027
 
+> **Actualización metodológica (19/12/2026).** El diseño acordado para el estudio previsto es ahora factorial intrasujeto **2 × 2 × 4 (16 condiciones experimentales)**: modalidad de pedido × presencia de llamada × carga de memoria (2–5 productos). La llamada comienza antes de la actualización y continúa durante la ejecución. Consultar el [registro maestro de decisiones metodológicas](docs/DECISIONES_METODOLOGICAS.md), que prevalece sobre las descripciones anteriores del diseño. El protocolo, la demostración y el resto de este README conservan su versión anterior y están pendientes de adaptación; el nuevo diseño no está implementado.
+
 **¿Cuánto afecta una llamada a la precisión de un pedido cuando se hace en voz alta o mediante una pantalla táctil?**
 
 En esta cafetería virtual, el participante escucha un pedido de cuatro productos. Antes de pedir, recibe un cambio de última hora. Debe recordar los tres productos que se mantienen e incorporar el nuevo. En unos ensayos comunica el pedido al camarero y en otros selecciona fotografías en un quiosco.
