@@ -1,7 +1,7 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 2.0 — 19/12/2026**  
-**Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
+**Versión 2.1 — 19/12/2026**  
+**Estado:** diseño acordado por la autora y [protocolo teórico consolidado](Protocolo_Experimental_Consolidado.md); pendientes el pilotaje, la validación académica y la implementación.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
 ## D01. Fundamento y objetivo (ACORDADO)
@@ -130,7 +130,7 @@ El contraste principal estimará la diferencia entre el coste de la llamada en e
 | Plan estadístico | Aprobado el GLMM binomial como análisis principal. Pendiente especificar estructura final de efectos aleatorios, modelos secundarios y multiplicidad. La planificación muestral se reserva para una eventual ejecución |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
 | Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
-| Integración de ramas y actualización de protocolo, README histórico, software y pruebas | Pendientes; no se ha implementado este diseño por el mero registro de las decisiones |
+| Documentación e implementación | Protocolo teórico consolidado y README enlazado. Se conservan las versiones anteriores. Permanecen pendientes la integración de ramas, adaptación del software y pruebas |
 
 ## Antecedentes del diseño
 
@@ -155,5 +155,6 @@ El contraste principal estimará la diferencia entre el coste de la llamada en e
 | 19/12/2026 | 1.8 | Se adopta el modelo mixto binomial para la precisión, con los tres factores, sus interacciones y contraste principal modalidad × llamada. |
 | 19/12/2026 | 1.9 | Se recupera el muestreo de conveniencia y se retira la cifra fija de participantes del diseño vigente. Se mantiene el contrabalanceo de 16 secuencias con asignación equilibrada según disponibilidad. |
 | 19/12/2026 | 2.0 | Se recupera en main la carta original de 18 productos de la rama pilotaje, sin modificar sus estímulos ni valoraciones. |
+| 19/12/2026 | 2.1 | Se consolida el protocolo teórico en un documento independiente y se actualiza el README para distinguirlo del prototipo histórico. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
