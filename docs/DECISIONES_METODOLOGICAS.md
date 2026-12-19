@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.0 — 19/12/2026**  
+**Versión 1.1 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -49,37 +49,61 @@ Los identificadores son etiquetas descriptivas, no el orden de presentación. La
 
 1. El participante recibe oralmente un pedido de entre dos y cinco productos de una persona que permanece en la mesa.
 2. En la condición con interferencia, se inicia una llamada telefónica y el participante conversa mientras mantiene el pedido.
-3. Durante la llamada, recibe de la persona de la mesa una instrucción que sustituye un producto del pedido (p. ej., patatas por ensalada); mantiene los restantes e incorpora el cambio.
+3. Durante la llamada, la persona de la mesa dice «Mejor ponme…» y nombra el nuevo producto. El participante sustituye un solo elemento por otro de la misma categoría y conserva los demás. El número de productos permanece constante.
 4. Realiza el pedido actualizado en la modalidad correspondiente, verbal o táctil, mientras atiende la llamada.
 5. En las condiciones sin llamada se conserva la misma estructura de pedido, sustitución y respuesta, sin conversación concurrente.
 
-Ejemplo ilustrativo de carga cinco: sándwich (principal), patatas (acompañamiento), Coca-Cola (bebida fría), café (bebida caliente) y manzana (postre). Durante la llamada, las patatas se sustituyen por ensalada.
+Ejemplo ilustrativo de carga cinco: sándwich (principal), patatas (acompañamiento), Coca-Cola (bebida fría), café (bebida caliente) y manzana (postre). Durante la llamada, la persona de la mesa dice «Mejor ponme una ensalada». La ensalada sustituye a las patatas.
 
 El momento de actualización durante la llamada es deliberado y sustituye las cronologías previas que iniciaban la llamada después de la modificación. Las duraciones exactas, la gestión de solapamientos, los turnos de habla, la inteligibilidad y la equivalencia temporal entre condiciones requieren resolución y pilotaje. No se afirma que el paradigma aísle la actualización de los procesos perceptivos o de selección de respuesta.
 
 ## D04. Materiales (ACUERDO PREVIO CONSERVADO)
 
 - Carta de 18 productos, distribuidos en seis categorías semánticas de tres productos: principal, acompañamiento, bebida fría, bebida caliente, bollería y fruta.
-- Carga variable de 2 a 5 productos; se incorpora la posibilidad de postre.
-- Debe conservarse la naturalidad del pedido. Queda pendiente equilibrar categorías, frecuencias, direcciones de sustitución y otros atributos lingüísticos y visuales. Evitar que el postre, u otra categoría concreta, aparezca exclusivamente en un único nivel de carga salvo justificación expresa.
-- El enunciado definitivo de la sustitución y la matriz concreta de estímulos están pendientes.
+- Los productos se seleccionarán entre los habituales de una cafetería universitaria. Se priorizarán la familiaridad de los nombres y la naturalidad del pedido frente a una igualación estricta de la longitud silábica y la duración acústica.
+- Cada pedido contendrá de dos a cinco productos de categorías distintas. Se rotarán las categorías y la posición inicial del producto sustituido. El postre podrá aparecer en pedidos de distinta carga.
+- La fórmula de actualización «Mejor ponme…» se mantendrá con y sin llamada. Queda por concretar la matriz de pedidos para las cuatro cargas y comprobar el equilibrio de frecuencias, posiciones y direcciones de sustitución.
+
+### Presentación y respuesta
+
+- El sonido se reproducirá mediante el sistema integrado del visor de realidad virtual. La llamada se oirá con independencia de la orientación de la cabeza. El ruido ambiental y la actividad visual de fondo se mantendrán equivalentes entre condiciones.
+- Desde la señal de respuesta, ambas modalidades ofrecerán la misma carta fotográfica sin texto y con idéntica distribución. En el mostrador se nombrarán los productos y en el quiosco se seleccionarán las fotografías.
+- Cada participante podrá elegir el orden de respuesta y rectificar hasta confirmar, sin límite temporal prefijado. No recibirá avisos de error durante los ensayos experimentales.
+- La señal iniciará el cronometraje. La pulsación del mismo botón virtual en ambas modalidades confirmará el pedido y detendrá el cronómetro. La codificación posterior de la respuesta oral quedará fuera de ese tiempo.
+
+### Registro de las dos tareas
+
+Con consentimiento específico, se grabarán la conversación y el pedido oral. Se registrarán el orden de respuesta, las rectificaciones, el pedido confirmado y las selecciones táctiles. Las marcas temporales de la señal, las respuestas y la confirmación permitirán examinar el solapamiento entre tareas. La sincronización deberá verificarse en el pilotaje.
+
+### Participantes y contrabalanceo
+
+La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos inclusive. Se utilizará un cuadrado de Williams para contrabalancear el orden de las condiciones. La rotación de los conjuntos de pedidos se organizará de forma independiente. La asignación concreta para las 16 condiciones y la justificación del tamaño muestral siguen pendientes.
 
 ## D05. Decisiones pendientes de cierre
 
 | Área | Estado |
 |---|---|
-| Ensayos por condición, prácticas, duración y contrabalanceo | Pendiente; revisar el esquema anterior de Williams para el nuevo diseño |
-| Tamaño muestral | N = 64 era la previsión anterior, no una justificación del diseño ampliado; recalcular potencia |
+| Ensayos y asignación | Fijar repeticiones por condición, prácticas, descansos, duración y secuencias de Williams para el diseño vigente |
+| Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
 | Variables | Se conservan como medidas previstas la precisión/errores del pedido, el tiempo de respuesta y el rendimiento en la llamada; falta fijar medida primaria, denominador y clasificación de errores |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
 | Llamada de solo escucha | Propuesta discutida, NO incorporada al diseño acordado |
-| Criterios de inclusión, ética, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
+| Criterios adicionales de selección, procedimiento ético, codificación oral, fiabilidad y custodia de datos | Pendientes de especificación |
 | Integración de ramas y actualización de protocolo, README histórico, software y pruebas | Pendientes; no se ha implementado este diseño por el mero registro de las decisiones |
+
+## Antecedentes del diseño
+
+| Fecha | Diseño | Significado de «16» |
+|---|---|---|
+| 15/12/2026 | 2 × 2 × 2 × 2, con cargas de tres o seis productos y pedidos con o sin cambio | 16 condiciones en la propuesta inicial |
+| 17/12/2026 | 2 × 2, con cuatro productos por pedido y cuatro repeticiones por condición | 16 ensayos experimentales distribuidos entre cuatro condiciones |
+| 19/12/2026 | 2 × 2 × 4 vigente, con cargas de dos a cinco productos y una sustitución en cada ensayo | 16 condiciones. El total de ensayos dependerá de las repeticiones |
 
 ## Historial
 
 | Fecha | Versión | Cambio |
 |---|---|---|
 | 19/12/2026 | 1.0 | Se registra la confirmación expresa del diseño 2 × 2 × 4 (16 condiciones) y la estructura de la llamada concurrente. Se separan las decisiones acordadas de las cuestiones pendientes. |
+| 19/12/2026 | 1.1 | Se recuperan los acuerdos sobre estímulos, instrucción de cambio, presentación, respuesta, registro, muestra prevista y contrabalanceo. Se distinguen las tres versiones del diseño. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
