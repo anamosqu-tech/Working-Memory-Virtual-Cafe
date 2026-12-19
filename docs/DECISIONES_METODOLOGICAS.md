@@ -1,6 +1,6 @@
 # Registro maestro de decisiones metodológicas
 
-**Versión 1.1 — 19/12/2026**  
+**Versión 1.2 — 19/12/2026**  
 **Estado:** diseño acordado por la autora; pendiente de consolidación del protocolo, pilotaje y validación académica.  
 Este archivo recoge decisiones explícitamente confirmadas para el estudio previsto. El código y los documentos anteriores pueden describir versiones históricas; no deben interpretarse como evidencia de que el nuevo diseño esté implementado.
 
@@ -22,7 +22,7 @@ Diseño factorial **intrasujeto 2 × 2 × 4**, con medidas repetidas en los tres
 | Interferencia verbal | Sin llamada; con llamada telefónica |
 | Carga de memoria | 2, 3, 4 y 5 productos |
 
-**16 condiciones experimentales distintas.** Todos los participantes realizan las 16 condiciones; el número de repeticiones por condición y, por tanto, el total de ensayos por participante quedan pendientes.
+**16 condiciones experimentales distintas.** Cada participante realizará cuatro ensayos por condición, distribuidos en cuatro bloques de 16 ensayos. Cada bloque contiene una vez las 16 condiciones, en orden contrabalanceado. Se realizarán dos ensayos de familiarización antes de los bloques, excluidos del análisis principal, y tres descansos entre bloques. En total, 64 ensayos experimentales y 2 de práctica por participante (66 ensayos). La duración de las sesiones y los descansos, así como la posible fatiga, deberán comprobarse durante el pilotaje. Cuatro repeticiones por condición no garantizan por sí solas suficiente potencia estadística.
 
 | ID | Modalidad | Llamada | Productos |
 |---|---|---|---:|
@@ -83,7 +83,7 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 
 | Área | Estado |
 |---|---|
-| Ensayos y asignación | Fijar repeticiones por condición, prácticas, descansos, duración y secuencias de Williams para el diseño vigente |
+| Asignación y pilotaje | Concretar secuencias de Williams, rotaciones de materiales, duración de los ensayos y descansos. Número de ensayos aprobado: 64 experimentales y 2 de práctica |
 | Tamaño muestral | Justificar mediante un análisis de potencia para el diseño ampliado si la previsión de 64 participantes es suficiente |
 | Variables | Se conservan como medidas previstas la precisión/errores del pedido, el tiempo de respuesta y el rendimiento en la llamada; falta fijar medida primaria, denominador y clasificación de errores |
 | Plan estadístico | Pendiente; considerar la variación del número de productos y las medidas repetidas. El ANOVA 2 × 2 anterior no es el plan definitivo |
@@ -97,7 +97,7 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 |---|---|---|
 | 15/12/2026 | 2 × 2 × 2 × 2, con cargas de tres o seis productos y pedidos con o sin cambio | 16 condiciones en la propuesta inicial |
 | 17/12/2026 | 2 × 2, con cuatro productos por pedido y cuatro repeticiones por condición | 16 ensayos experimentales distribuidos entre cuatro condiciones |
-| 19/12/2026 | 2 × 2 × 4 vigente, con cargas de dos a cinco productos y una sustitución en cada ensayo | 16 condiciones. El total de ensayos dependerá de las repeticiones |
+| 19/12/2026 | 2 × 2 × 4 vigente, con cargas de dos a cinco productos y una sustitución en cada ensayo | 16 condiciones, cuatro ensayos por condición (64 experimentales) y dos de práctica |
 
 ## Historial
 
@@ -105,5 +105,6 @@ La previsión de trabajo es de 64 estudiantes de máster de 22 a 27 años, ambos
 |---|---|---|
 | 19/12/2026 | 1.0 | Se registra la confirmación expresa del diseño 2 × 2 × 4 (16 condiciones) y la estructura de la llamada concurrente. Se separan las decisiones acordadas de las cuestiones pendientes. |
 | 19/12/2026 | 1.1 | Se recuperan los acuerdos sobre estímulos, instrucción de cambio, presentación, respuesta, registro, muestra prevista y contrabalanceo. Se distinguen las tres versiones del diseño. |
+| 19/12/2026 | 1.2 | Se aprueban cuatro bloques de 16 ensayos, cuatro repeticiones por condición, dos ensayos de práctica y tres descansos. |
 
 Las revisiones posteriores deberán conservar el historial y distinguir propuestas de decisiones aprobadas. Ninguna ampliación adicional del diseño se deduce automáticamente de una recomendación de auditoría.
